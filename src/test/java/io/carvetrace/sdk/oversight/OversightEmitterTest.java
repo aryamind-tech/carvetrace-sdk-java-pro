@@ -1,0 +1,15 @@
+/*
+ * Copyright (c) 2026 Aryamind SARL. All rights reserved.
+ * Proprietary commercial license.
+ */
+package io.carvetrace.sdk.oversight;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+class OversightEmitterTest {
+
+    @Test void emitter_construct_requires_producer() {
+        assertThrows(NullPointerException.class, () -> new OversightEmitter(null));
+    }
+}
