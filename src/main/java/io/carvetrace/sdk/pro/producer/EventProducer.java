@@ -179,6 +179,25 @@ public final class EventProducer {
         }
 
         /**
+         * Apply {@link io.carvetrace.sdk.pii.runtime.PiiAwareWrite} to the given object — walking
+         * its {@link io.carvetrace.sdk.pii.PII}-annotated fields and replacing each one with the
+         * configured {@link io.carvetrace.sdk.pii.Pseudonymizer}'s output — then serialise the
+         * object's {@code toString()} bytes as the payload. RGPD Article 32 / EU AI Act Article
+         * 12.2(c) integration : the chain stores ONLY pseudonyms ; the original PII never reaches
+         * the chain. Use this overload when the application's payload is a domain object with
+         * {@code @PII}-annotated fields, instead of pre-serialised bytes.
+         */
+        public <T> WriteRequestBuilder piiPayload(
+                T payloadObject,
+                io.carvetrace.sdk.pii.runtime.PiiAwareWrite piiAware) {
+            Objects.requireNonNull(payloadObject, "payloadObject");
+            Objects.requireNonNull(piiAware, "piiAware");
+            piiAware.applyTo(payloadObject);
+            this.payload = payloadObject.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            return this;
+        }
+
+        /**
          * Attach a by-reference content descriptor to this write (PM.01, spec v2.4). The event's
          * payload becomes the canonical encoding of the {@link io.carvetrace.protocol.content.ContentRef}
          * and its {@code schema_hash} is set to {@link
