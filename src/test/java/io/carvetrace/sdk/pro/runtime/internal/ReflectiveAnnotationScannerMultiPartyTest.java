@@ -13,7 +13,7 @@ package io.carvetrace.sdk.pro.runtime.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.carvetrace.sdk.annotations.OndeProducer;
+import io.carvetrace.sdk.annotations.CarveProducer;
 import io.carvetrace.sdk.pro.runtime.AnnotatedMethod;
 import java.util.List;
 import org.junit.jupiter.api.Test;

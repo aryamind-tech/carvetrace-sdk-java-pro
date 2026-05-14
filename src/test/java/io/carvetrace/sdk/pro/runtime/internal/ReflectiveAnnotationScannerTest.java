@@ -14,8 +14,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import io.carvetrace.sdk.annotations.OndeAggregationProducer;
-import io.carvetrace.sdk.annotations.OndeConsumer;
-import io.carvetrace.sdk.annotations.OndeProducer;
+import io.carvetrace.sdk.annotations.CarveConsumer;
+import io.carvetrace.sdk.annotations.CarveProducer;
 import io.carvetrace.sdk.annotations.Ordering;
 import io.carvetrace.sdk.pro.runtime.AnnotatedMethod;
 import java.util.List;
