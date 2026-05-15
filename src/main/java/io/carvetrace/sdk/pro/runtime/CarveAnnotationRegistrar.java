@@ -60,12 +60,12 @@ import java.util.function.Consumer;
  *
  * <pre>{@code
  * @Configuration
- * public class OndeConfig {
+ * public class CarveTraceConfig {
  *     @Bean
- *     CarveRuntime ondeRuntime(...) { return CarveRuntime.builder()...build(); }
+ *     CarveRuntime carveRuntime(...) { return CarveRuntime.builder()...build(); }
  *
  *     @Bean
- *     CarveAnnotationRegistrar ondeRegistrar(CarveRuntime rt, ApplicationContext ctx) {
+ *     CarveAnnotationRegistrar carveRegistrar(CarveRuntime rt, ApplicationContext ctx) {
  *         CarveAnnotationRegistrar r = new CarveAnnotationRegistrar(rt);
  *         ctx.getBeansOfType(Object.class).values().forEach(r::register);
  *         return r;
