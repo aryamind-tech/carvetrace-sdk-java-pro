@@ -4,8 +4,9 @@
  */
 package io.carvetrace.sdk.bridge;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 import io.carvetrace.sdk.adapter.EventSource;
 import java.time.Duration;
 import java.util.Collections;

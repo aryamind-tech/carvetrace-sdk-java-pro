@@ -4,8 +4,9 @@
  */
 package io.carvetrace.sdk.session;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.carvetrace.protocol.event.CarveEvent;
 import io.carvetrace.protocol.event.EventHash;
 import io.carvetrace.protocol.producer.WriteResult;

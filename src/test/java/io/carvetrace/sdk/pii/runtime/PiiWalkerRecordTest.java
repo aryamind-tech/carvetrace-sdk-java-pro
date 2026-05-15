@@ -4,8 +4,9 @@
  */
 package io.carvetrace.sdk.pii.runtime;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.carvetrace.sdk.pii.EnvPseudonymKeyStore;
 import io.carvetrace.sdk.pii.HmacPseudonymizer;
 import io.carvetrace.sdk.pii.PII;

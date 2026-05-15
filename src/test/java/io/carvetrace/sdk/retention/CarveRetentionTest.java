@@ -4,8 +4,7 @@
  */
 package io.carvetrace.sdk.retention;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import io.carvetrace.protocol.event.CarveEvent;
 import io.carvetrace.sdk.adapter.EventSink;
 import io.carvetrace.sdk.adapter.EventSource;

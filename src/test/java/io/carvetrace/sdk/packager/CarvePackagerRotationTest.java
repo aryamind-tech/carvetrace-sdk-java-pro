@@ -4,8 +4,7 @@
  */
 package io.carvetrace.sdk.packager;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.io.IOException;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;

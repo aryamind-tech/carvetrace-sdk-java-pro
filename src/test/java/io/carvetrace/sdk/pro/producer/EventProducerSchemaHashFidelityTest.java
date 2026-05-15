@@ -4,8 +4,9 @@
  */
 package io.carvetrace.sdk.pro.producer;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import io.carvetrace.protocol.chain.HashComputer;
 import io.carvetrace.protocol.content.ContentRef;
 import io.carvetrace.protocol.event.CarveEvent;

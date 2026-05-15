@@ -4,8 +4,9 @@
  */
 package io.carvetrace.sdk.pro.causal;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.carvetrace.protocol.event.EventHash;
 import java.util.List;
 import org.junit.jupiter.api.Test;
