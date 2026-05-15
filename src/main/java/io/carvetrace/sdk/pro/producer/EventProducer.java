@@ -142,16 +142,38 @@ public final class EventProducer {
      */
     public static final class WriteRequestBuilder {
 
+        /** Default zero-bytes schema hash used when the application does not declare a schema. */
+        private static final byte[] EMPTY_SCHEMA_HASH = new byte[32];
+
         private final EventProducer producer;
         private byte[] payload;
         private io.carvetrace.protocol.content.ContentRef contentRef;
         private byte[] idempotencyToken;
+        private byte[] schemaHash;
         private List<EventHash> intendedAfter;
         private boolean intendedAfterExplicit;
         private String eventType = "";
 
         private WriteRequestBuilder(EventProducer producer) {
             this.producer = producer;
+        }
+
+        /**
+         * Bind this event to a 32-byte schema descriptor hash. The value IS part of the canonical
+         * preimage and therefore changes the event's hash + signature. Defaults to all-zero bytes
+         * (i.e., "no schema declared") when omitted.
+         *
+         * <p>This is distinct from {@link #idempotencyToken(byte[])}, which is a dedup key and is
+         * NEVER part of the preimage. v0.1.0 conflated the two ; v0.1.1 separated them.
+         */
+        public WriteRequestBuilder schemaHash(byte[] schemaHash) {
+            Objects.requireNonNull(schemaHash, "schemaHash");
+            if (schemaHash.length != 32) {
+                throw new IllegalArgumentException(
+                        "schemaHash must be 32 bytes, got " + schemaHash.length);
+            }
+            this.schemaHash = schemaHash.clone();
+            return this;
         }
 
         /**
@@ -266,16 +288,26 @@ public final class EventProducer {
             }
             List<EventHash> resolved =
                     intendedAfterExplicit ? intendedAfter : CausalContext.currentCausalHashes();
+            byte[] effectiveSchemaHash = schemaHash != null ? schemaHash : EMPTY_SCHEMA_HASH;
             WriteResult result;
             if (contentRef != null) {
+                // writeRefEvent retains the v0.1 signature ; the schemaHash is forced to
+                // ContentRefSchema.SCHEMA_HASH inside the impl. The idempotencyToken position is
+                // preserved here for back-compat ; a future refactor should move it to a
+                // separate slot too. See Issue 12.4 follow-up tracking.
                 result = producer.context.writeRefEvent(contentRef, idempotencyToken, resolved);
             } else {
-                // F-STORE-QUERY-1 wiring (item 1): route through the 4-arg writeEvent so
-                // eventType lands in cf_type_time. Empty string (the default) preserves
-                // byte-identical behaviour with the legacy 3-arg overload.
+                // 5-arg writeEvent : schemaHash and idempotencyToken are SEPARATE concerns.
+                // schemaHash is part of the canonical preimage ; idempotencyToken is NOT.
+                // This was the v0.1 bug (Issue 12.4) — the dedup token was passed where the
+                // schema hash should go, silently changing every event's canonical hash.
                 result =
                         producer.context.writeEvent(
-                                payload, eventType, idempotencyToken, resolved);
+                                payload,
+                                eventType,
+                                effectiveSchemaHash,
+                                resolved,
+                                idempotencyToken);
             }
             if (result instanceof WriteResult.Written written) {
                 return written.event();

@@ -22,6 +22,8 @@ import io.carvetrace.protocol.lifecycle.proto.ProducerTransferred;
 import io.carvetrace.protocol.producer.WriteResult;
 import io.carvetrace.sdk.chain.ProducerContext;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.time.Clock;
 import java.time.Instant;
@@ -39,6 +41,21 @@ import java.util.Objects;
  * is verifiable by exactly the same {@code ChainVerifier} that walks data chains.
  */
 public final class LifecycleApiImpl implements LifecycleApi {
+
+    /** SHA-256 of the LifecycleEvent proto descriptor — bound into every lifecycle event's
+     *  canonical preimage so verifiers can confirm the schema the chain was signed against.
+     *  Computed once at class load. */
+    private static final byte[] LIFECYCLE_SCHEMA_HASH;
+
+    static {
+        try {
+            LIFECYCLE_SCHEMA_HASH =
+                    MessageDigest.getInstance("SHA-256")
+                            .digest(LifecycleEvent.getDescriptor().toProto().toByteArray());
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 must be available", e);
+        }
+    }
 
     private final ProducerContext lifecycleContext;
     private final ProducerContext dataContext;
@@ -127,7 +144,12 @@ public final class LifecycleApiImpl implements LifecycleApi {
     }
 
     private CarveEvent write(LifecycleEvent payload) throws IOException {
-        WriteResult result = lifecycleContext.writeEvent(payload.toByteArray(), null, List.of());
+        // v0.1 passed null schemaHash here — implementations that requireNonNull would NPE,
+        // and the canonical preimage was undefined. v0.1.1 binds the LifecycleEvent descriptor
+        // hash into the preimage so verifiers can confirm the schema the chain was signed against.
+        WriteResult result =
+                lifecycleContext.writeEvent(
+                        payload.toByteArray(), LIFECYCLE_SCHEMA_HASH, List.of());
         if (result instanceof WriteResult.Written written) {
             return written.event();
         }

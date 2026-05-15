@@ -116,8 +116,12 @@ public final class CompoundWriteBuilder {
         byte[] compoundPayload = CompoundEventCodec.encode(subs);
         List<EventHash> resolved =
                 intendedAfterExplicit ? intendedAfter : CausalContext.currentCausalHashes();
+        // 5-arg writeEvent : separate schemaHash (in preimage, defaults to zero-bytes for
+        // compound payloads — the schema is encoded inside the payload) from idempotencyToken
+        // (out of preimage, dedup-only). v0.1 conflated the two — see Issue 12.4.
         WriteResult result =
-                producer.context().writeEvent(compoundPayload, idempotencyToken, resolved);
+                producer.context().writeEvent(
+                        compoundPayload, "", new byte[32], resolved, idempotencyToken);
         if (result instanceof WriteResult.Written written) {
             return CompoundEvent.from(written.event())
                     .orElseThrow(
