@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-class OndeRuntimeTest {
+class CarveRuntimeTest {
 
     private static final byte[] SCHEMA = repeated((byte) 0x77);
 
@@ -66,7 +66,7 @@ class OndeRuntimeTest {
         f.runtime.invokeProducer("producer-a", 0, SCHEMA, new byte[] {1});
         f.runtime.invokeProducer("producer-a", 0, SCHEMA, new byte[] {2});
 
-        OndeMetrics.ProducerStats stats = f.runtime.metrics().snapshotProducer("producer-a");
+        CarveMetrics.ProducerStats stats = f.runtime.metrics().snapshotProducer("producer-a");
         assertThat(stats.invocations()).isEqualTo(2L);
         assertThat(stats.successes()).isEqualTo(2L);
         assertThat(stats.totalLatencyNanos()).isPositive();
@@ -82,7 +82,7 @@ class OndeRuntimeTest {
                 .hasMessageContaining("sink failure");
 
         // Failure metric recorded as non-success.
-        OndeMetrics.ProducerStats stats = f.runtime.metrics().snapshotProducer("producer-a");
+        CarveMetrics.ProducerStats stats = f.runtime.metrics().snapshotProducer("producer-a");
         assertThat(stats.invocations()).isEqualTo(1L);
         assertThat(stats.successes()).isZero();
     }
@@ -140,7 +140,7 @@ class OndeRuntimeTest {
 
     @Test
     void runtimeBuilderRejectsMissingFields(@TempDir Path tmp) {
-        assertThatThrownBy(() -> OndeRuntime.builder().build())
+        assertThatThrownBy(() -> CarveRuntime.builder().build())
                 .isInstanceOf(NullPointerException.class);
     }
 
@@ -225,7 +225,7 @@ class OndeRuntimeTest {
     void closeDelegatesToShutdown(@TempDir Path tmp) throws Exception {
         Fixtures f = Fixtures.fresh(tmp);
         f.runtime.markProducerRegistered("payments");
-        try (OndeRuntime rt = f.runtime) {
+        try (CarveRuntime rt = f.runtime) {
             assertThat(rt.registeredProducerIds()).containsExactly("payments");
         }
         // After close(), the suspend event should be on the sink.
@@ -242,14 +242,14 @@ class OndeRuntimeTest {
         final EmbeddedConsumerCheckpointer checkpointer;
         final List<CarveEvent> sinkEvents;
         final java.util.concurrent.atomic.AtomicBoolean failNextSink;
-        final OndeRuntime runtime;
+        final CarveRuntime runtime;
 
         private Fixtures(
                 EmbeddedChainHeadStore headStore,
                 EmbeddedConsumerCheckpointer checkpointer,
                 List<CarveEvent> sinkEvents,
                 java.util.concurrent.atomic.AtomicBoolean failNextSink,
-                OndeRuntime runtime) {
+                CarveRuntime runtime) {
             this.headStore = headStore;
             this.checkpointer = checkpointer;
             this.sinkEvents = sinkEvents;
@@ -274,15 +274,15 @@ class OndeRuntimeTest {
                         events.add(e);
                     };
             KeyPair kp = freshEcdsaKeyPair();
-            OndeRuntime rt =
-                    OndeRuntime.builder()
+            CarveRuntime rt =
+                    CarveRuntime.builder()
                             .chainHeadStore(head)
                             .consumerCheckpointer(cp)
                             .signer(new EventSigner(kp.getPrivate()))
                             .producerKeyFingerprint(KeyFingerprint.fingerprint(kp.getPublic()))
                             .clock(new HybridLogicalClock())
                             .sink(sink)
-                            .metrics(new OndeMetrics())
+                            .metrics(new CarveMetrics())
                             .build();
             return new Fixtures(head, cp, events, failNext, rt);
         }

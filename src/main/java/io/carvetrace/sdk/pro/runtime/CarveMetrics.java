@@ -26,7 +26,7 @@ import java.util.concurrent.atomic.AtomicLong;
  *
  * <p>Thread-safe — backing maps are concurrent and per-key counters are atomic.
  */
-public final class OndeMetrics {
+public final class CarveMetrics {
 
     private final Map<String, Counter> producerCounters = new ConcurrentHashMap<>();
     private final Map<String, Counter> consumerCounters = new ConcurrentHashMap<>();

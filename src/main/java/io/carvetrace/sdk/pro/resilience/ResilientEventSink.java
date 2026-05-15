@@ -18,7 +18,7 @@ import io.github.resilience4j.retry.RetryConfig;
 import io.github.resilience4j.timelimiter.TimeLimiterConfig;
 import io.carvetrace.protocol.event.CarveEvent;
 import io.carvetrace.sdk.pro.runtime.EventSink;
-import io.carvetrace.sdk.pro.runtime.OndeMetrics;
+import io.carvetrace.sdk.pro.runtime.CarveMetrics;
 import java.io.IOException;
 import java.util.Objects;
 import java.util.concurrent.Callable;
@@ -56,13 +56,13 @@ import org.slf4j.LoggerFactory;
  *
  * <h2>Metrics (D54.9)</h2>
  *
- * <p>When an {@link OndeMetrics} instance is supplied, the decorator records:
+ * <p>When an {@link CarveMetrics} instance is supplied, the decorator records:
  *
  * <ul>
- *   <li>{@link OndeMetrics#recordSinkRetry(String, boolean)} — true after a successful eventual
+ *   <li>{@link CarveMetrics#recordSinkRetry(String, boolean)} — true after a successful eventual
  *       call that required at least one retry, false when the retry budget is exhausted.
- *   <li>{@link OndeMetrics#recordSinkTimeout(String)} — once per per-attempt timeout.
- *   <li>{@link OndeMetrics#recordSinkCircuitBreakerTransition(String, String, String)} — on every
+ *   <li>{@link CarveMetrics#recordSinkTimeout(String)} — once per per-attempt timeout.
+ *   <li>{@link CarveMetrics#recordSinkCircuitBreakerTransition(String, String, String)} — on every
  *       Resilience4j circuit-breaker state transition.
  * </ul>
  *
@@ -75,7 +75,7 @@ public final class ResilientEventSink implements EventSink, AutoCloseable {
 
     private final EventSink delegate;
     private final String sinkId;
-    private final OndeMetrics metrics;
+    private final CarveMetrics metrics;
     private final Retry retry;
     private final CircuitBreaker circuitBreaker;
     private final long timeoutMillis;
@@ -234,7 +234,7 @@ public final class ResilientEventSink implements EventSink, AutoCloseable {
     public static final class Builder {
         private final EventSink delegate;
         private String sinkId;
-        private OndeMetrics metrics;
+        private CarveMetrics metrics;
         private RetryConfig retryConfig;
         private CircuitBreakerConfig circuitBreakerConfig;
         private TimeLimiterConfig timeLimiterConfig;
@@ -249,8 +249,8 @@ public final class ResilientEventSink implements EventSink, AutoCloseable {
             return this;
         }
 
-        /** {@link OndeMetrics} sink for resilience counters (D54.9). Optional. */
-        public Builder metrics(OndeMetrics metrics) {
+        /** {@link CarveMetrics} sink for resilience counters (D54.9). Optional. */
+        public Builder metrics(CarveMetrics metrics) {
             this.metrics = metrics;
             return this;
         }

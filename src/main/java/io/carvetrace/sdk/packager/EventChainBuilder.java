@@ -40,7 +40,7 @@ public final class EventChainBuilder {
         Objects.requireNonNull(identity, "identity");
         // Identity-keyed genesis: hash(instanceId || zeros) so distinct deployments
         // never accidentally chain together. For MVP we keep the actual genesis as
-        // 32 zero bytes (matching OwpVerifier's genesis sentinel) so verifiers
+        // 32 zero bytes (matching CtpVerifier's genesis sentinel) so verifiers
         // that don't know about per-deployment genesis still pass; the
         // identity-keyed value is reserved for v2.
         this.lastTerminal = GENESIS_SENTINEL.clone();

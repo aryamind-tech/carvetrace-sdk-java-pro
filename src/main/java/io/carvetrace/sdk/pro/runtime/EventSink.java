@@ -13,14 +13,14 @@ package io.carvetrace.sdk.pro.runtime;
 import io.carvetrace.protocol.event.CarveEvent;
 
 /**
- * Pluggable destination for events emitted by the {@link OndeRuntime} (D47, prompt 09.11).
+ * Pluggable destination for events emitted by the {@link CarveRuntime} (D47, prompt 09.11).
  * Implementations decide where the encoded event bytes go: a local Chronicle Queue segment, an
  * Onde Store node via gRPC, or a test fixture buffer.
  *
  * <p>Called by the runtime AFTER a successful chain-head CAS — the event's hash is committed as
  * the producer's new head before the sink sees it. Sink failure does NOT roll back the head
  * (at-least-once delivery to the sink). Callers requiring exactly-once should use {@code
- * @OndeAggregationProducer} (D44).
+ * @CarveAggregationProducer} (D44).
  */
 @FunctionalInterface
 public interface EventSink {

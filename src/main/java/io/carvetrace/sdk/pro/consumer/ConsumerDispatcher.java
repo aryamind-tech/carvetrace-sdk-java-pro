@@ -62,7 +62,7 @@ public final class ConsumerDispatcher {
 
     /**
      * D47.2 — optional error reporter. Invoked when the wrapped handler throws. The registrar
-     * composes a reporter that fires both the {@link io.carvetrace.sdk.pro.runtime.OndeMetrics}
+     * composes a reporter that fires both the {@link io.carvetrace.sdk.pro.runtime.CarveMetrics}
      * counter increment AND the {@code consumer.error} lifecycle event emission (D47.2c, F-16
      * closure, prompt 09.07.1.1).
      */

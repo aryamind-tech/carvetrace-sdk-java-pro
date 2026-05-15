@@ -9,7 +9,7 @@
  * file, via any medium, is strictly prohibited.
  */
 /**
- * Aggregation Producer runtime (T11/T12). Bridges the {@code @OndeAggregationProducer} declaration
+ * Aggregation Producer runtime (T11/T12). Bridges the {@code @CarveAggregationProducer} declaration
  * to the producer write path: durable per-window join state in {@link
  * io.carvetrace.sdk.pro.aggregation.PartialAggregationStore}, automatic idempotency-token derivation, and
  * automatic {@code intendedAfter} population on the output event.

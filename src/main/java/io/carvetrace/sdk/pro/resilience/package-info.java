@@ -47,7 +47,7 @@
  *         .sinkId("primary-store-grpc")
  *         .metrics(metrics)
  *         .build();   // applies DefaultGrpcResilienceConfig.* defaults
- * OndeRuntime runtime = OndeRuntime.newBuilder()
+ * CarveRuntime runtime = CarveRuntime.newBuilder()
  *         .eventSink(hardened)
  *         .build();
  * }</pre>

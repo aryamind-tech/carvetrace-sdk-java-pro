@@ -33,7 +33,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-class OndeAnnotationRegistrarTest {
+class CarveAnnotationRegistrarTest {
 
     static final class PaymentProducer {
         @CarveProducer
@@ -58,8 +58,8 @@ class OndeAnnotationRegistrarTest {
 
     @Test
     void registerProducerCountsButRequiresExplicitInvocation(@TempDir Path tmp) throws Exception {
-        OndeRuntime rt = freshRuntime(tmp);
-        OndeAnnotationRegistrar reg = new OndeAnnotationRegistrar(rt);
+        CarveRuntime rt = freshRuntime(tmp);
+        CarveAnnotationRegistrar reg = new CarveAnnotationRegistrar(rt);
         assertThat(reg.register(new PaymentProducer())).isEqualTo(1);
         // Producer methods are informational only in v0.1.0 (documented contract).
         assertThat(reg.registeredConsumerIds()).isEmpty();
@@ -67,8 +67,8 @@ class OndeAnnotationRegistrarTest {
 
     @Test
     void registerConsumerWiresDispatcher(@TempDir Path tmp) throws Exception {
-        OndeRuntime rt = freshRuntime(tmp);
-        OndeAnnotationRegistrar reg = new OndeAnnotationRegistrar(rt);
+        CarveRuntime rt = freshRuntime(tmp);
+        CarveAnnotationRegistrar reg = new CarveAnnotationRegistrar(rt);
         OrderConsumer bean = new OrderConsumer();
         assertThat(reg.register(bean)).isEqualTo(1);
 
@@ -79,29 +79,29 @@ class OndeAnnotationRegistrarTest {
         d.onEvent(e);
         assertThat(bean.received).containsExactly(e);
 
-        OndeMetrics.ConsumerStats stats = rt.metrics().snapshotConsumer("OrderConsumer.onOrder");
+        CarveMetrics.ConsumerStats stats = rt.metrics().snapshotConsumer("OrderConsumer.onOrder");
         assertThat(stats.invocations()).isEqualTo(1L);
         assertThat(stats.errors()).isZero();
     }
 
     @Test
     void consumerExceptionRecordedInMetrics(@TempDir Path tmp) throws Exception {
-        OndeRuntime rt = freshRuntime(tmp);
-        OndeAnnotationRegistrar reg = new OndeAnnotationRegistrar(rt);
+        CarveRuntime rt = freshRuntime(tmp);
+        CarveAnnotationRegistrar reg = new CarveAnnotationRegistrar(rt);
         reg.register(new FailingConsumer());
 
         ConsumerDispatcher d = reg.dispatcherFor("FailingConsumer.boom");
         org.junit.jupiter.api.Assertions.assertThrows(
                 IllegalStateException.class, () -> d.onEvent(sampleEvent(0xCC)));
 
-        OndeMetrics.ConsumerStats stats = rt.metrics().snapshotConsumer("FailingConsumer.boom");
+        CarveMetrics.ConsumerStats stats = rt.metrics().snapshotConsumer("FailingConsumer.boom");
         assertThat(stats.errors()).isEqualTo(1L);
     }
 
     @Test
     void consumerCheckpointAdvancesAfterDelivery(@TempDir Path tmp) throws Exception {
-        OndeRuntime rt = freshRuntime(tmp);
-        OndeAnnotationRegistrar reg = new OndeAnnotationRegistrar(rt);
+        CarveRuntime rt = freshRuntime(tmp);
+        CarveAnnotationRegistrar reg = new CarveAnnotationRegistrar(rt);
         reg.register(new OrderConsumer());
 
         ConsumerDispatcher d = reg.dispatcherFor("OrderConsumer.onOrder");
@@ -114,11 +114,11 @@ class OndeAnnotationRegistrarTest {
         assertThat(head.hash()).isEqualTo(e.hash());
     }
 
-    private static OndeRuntime freshRuntime(Path tmp) throws Exception {
+    private static CarveRuntime freshRuntime(Path tmp) throws Exception {
         EmbeddedChainHeadStore head = new EmbeddedChainHeadStore(tmp.resolve("h"));
         EmbeddedConsumerCheckpointer cp = new EmbeddedConsumerCheckpointer(tmp.resolve("cp"));
         KeyPair kp = freshEcdsaKeyPair();
-        return OndeRuntime.builder()
+        return CarveRuntime.builder()
                 .chainHeadStore(head)
                 .consumerCheckpointer(cp)
                 .signer(new EventSigner(kp.getPrivate()))

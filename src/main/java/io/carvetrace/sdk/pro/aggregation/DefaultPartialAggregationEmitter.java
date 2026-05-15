@@ -28,7 +28,7 @@ import java.util.logging.Logger;
  * F-18). Encodes the post-checkpoint {@link PartialState} via
  * {@link AggregationPartialCodec#encode(String, byte[], java.util.List, byte[])} and writes the
  * resulting {@code AggregationPartial} payload onto a producer chain via the supplied {@link
- * LifecycleEmitterFn} — typically {@code OndeRuntime::emitLifecycle} (the seam shipped in 09.07.1.1
+ * LifecycleEmitterFn} — typically {@code CarveRuntime::emitLifecycle} (the seam shipped in 09.07.1.1
  * for the F-16 closures).
  *
  * <h2>D44.8 — checkpoint-then-emit ordering</h2>
@@ -59,7 +59,7 @@ import java.util.logging.Logger;
  *
  * <p>The byte-identity guarantee is on the {@code AggregationPartial} proto bytes, NOT on the
  * surrounding {@code CarveEvent} envelope's HLC (which is sourced from
- * {@link io.carvetrace.sdk.pro.runtime.OndeRuntime#clock()} at emit time and is therefore non-deterministic
+ * {@link io.carvetrace.sdk.pro.runtime.CarveRuntime#clock()} at emit time and is therefore non-deterministic
  * across restart). Verifier downstream-duplicate detection compares the proto payload, not the
  * envelope HLC.
  */
@@ -69,7 +69,7 @@ public final class DefaultPartialAggregationEmitter implements PartialAggregatio
             Logger.getLogger(DefaultPartialAggregationEmitter.class.getName());
 
     /**
-     * Functional interface matching {@code OndeRuntime#emitLifecycle(byte[], byte[])}. Declared
+     * Functional interface matching {@code CarveRuntime#emitLifecycle(byte[], byte[])}. Declared
      * here as a SAM so the emitter has no compile-time dependency on the runtime class — tests can
      * pass any capture function.
      */
@@ -86,7 +86,7 @@ public final class DefaultPartialAggregationEmitter implements PartialAggregatio
      *     AggregationProducerProcessor}, in declaration order. Used to derive the {@code waiting_for}
      *     field of the {@code AggregationPartial} proto.
      * @param lifecycleEmitter typically {@code runtime::emitLifecycle}; the SAM kept here is
-     *     dependency-free so the emitter is unit-testable without an {@code OndeRuntime}.
+     *     dependency-free so the emitter is unit-testable without an {@code CarveRuntime}.
      */
     public DefaultPartialAggregationEmitter(
             List<String> declaredInputs, LifecycleEmitterFn lifecycleEmitter) {

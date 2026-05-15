@@ -34,13 +34,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Central facade for the annotation runtime (D47, prompt 09.11). Wires together a
- * {@link ChainHeadStore}, an {@link EventSink}, an {@link EventSigner}, and an {@link OndeMetrics}
+ * {@link ChainHeadStore}, an {@link EventSink}, an {@link EventSigner}, and an {@link CarveMetrics}
  * holder; exposes a thin {@link #invokeProducer} entry point for both reflective and compile-
  * time annotation scanners.
  *
  * <h2>What this class does NOT do</h2>
  *
- * <p>{@code OndeRuntime} is the wiring layer. It does not own:
+ * <p>{@code CarveRuntime} is the wiring layer. It does not own:
  *
  * <ul>
  *   <li>Aggregation semantics — that's {@code AggregationProducerProcessor} (09.08 / D44.6).
@@ -64,7 +64,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * {@link AutoCloseable} so Spring-managed beans (or try-with-resources for non-Spring apps)
  * trigger shutdown deterministically.
  */
-public final class OndeRuntime implements AutoCloseable {
+public final class CarveRuntime implements AutoCloseable {
 
     private final ChainHeadStore headStore;
     private final ConsumerCheckpointer checkpointer;
@@ -72,7 +72,7 @@ public final class OndeRuntime implements AutoCloseable {
     private final byte[] producerKeyFingerprint;
     private final HybridLogicalClock clock;
     private final EventSink sink;
-    private final OndeMetrics metrics;
+    private final CarveMetrics metrics;
     private final ProducerInvoker producerInvoker;
 
     /**
@@ -94,7 +94,7 @@ public final class OndeRuntime implements AutoCloseable {
      */
     private final byte[] lifecycleEnvelopeSchemaHash;
 
-    private OndeRuntime(Builder b) {
+    private CarveRuntime(Builder b) {
         this.headStore = Objects.requireNonNull(b.headStore, "headStore");
         this.checkpointer = Objects.requireNonNull(b.checkpointer, "checkpointer");
         this.signer = Objects.requireNonNull(b.signer, "signer");
@@ -106,7 +106,7 @@ public final class OndeRuntime implements AutoCloseable {
         }
         this.clock = b.clock != null ? b.clock : new HybridLogicalClock();
         this.sink = Objects.requireNonNull(b.sink, "sink");
-        this.metrics = b.metrics != null ? b.metrics : new OndeMetrics();
+        this.metrics = b.metrics != null ? b.metrics : new CarveMetrics();
         this.producerInvoker =
                 new ProducerInvoker(
                         headStore,
@@ -214,7 +214,7 @@ public final class OndeRuntime implements AutoCloseable {
      * no-op. Sink failures are surfaced as the FIRST one observed; subsequent emissions are
      * still attempted so a single broken sink doesn't strand the rest of the shutdown fanout.
      *
-     * <p>The Spring Boot starter's {@code OndeAnnotationRegistrar}-companion bean wires this
+     * <p>The Spring Boot starter's {@code CarveAnnotationRegistrar}-companion bean wires this
      * into a {@code @PreDestroy} (or {@code SmartLifecycle.stop()}) method; non-Spring apps
      * either use try-with-resources or call {@link #shutdown()} explicitly from their own
      * shutdown hook.
@@ -268,7 +268,7 @@ public final class OndeRuntime implements AutoCloseable {
         return checkpointer;
     }
 
-    public OndeMetrics metrics() {
+    public CarveMetrics metrics() {
         return metrics;
     }
 
@@ -314,7 +314,7 @@ public final class OndeRuntime implements AutoCloseable {
     @SuppressWarnings("unused")
     private static final Class<?> LIFECYCLE_PROTO_DOC = LifecycleEventProto.class;
 
-    /** Builder for {@link OndeRuntime}. All fields except clock and metrics are required. */
+    /** Builder for {@link CarveRuntime}. All fields except clock and metrics are required. */
     public static final class Builder {
         private ChainHeadStore headStore;
         private ConsumerCheckpointer checkpointer;
@@ -322,7 +322,7 @@ public final class OndeRuntime implements AutoCloseable {
         private byte[] producerKeyFingerprint;
         private HybridLogicalClock clock;
         private EventSink sink;
-        private OndeMetrics metrics;
+        private CarveMetrics metrics;
 
         public Builder chainHeadStore(ChainHeadStore s) {
             this.headStore = s;
@@ -354,13 +354,13 @@ public final class OndeRuntime implements AutoCloseable {
             return this;
         }
 
-        public Builder metrics(OndeMetrics m) {
+        public Builder metrics(CarveMetrics m) {
             this.metrics = m;
             return this;
         }
 
-        public OndeRuntime build() {
-            return new OndeRuntime(this);
+        public CarveRuntime build() {
+            return new CarveRuntime(this);
         }
     }
 }

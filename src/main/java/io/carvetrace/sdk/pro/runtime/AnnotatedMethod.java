@@ -19,8 +19,8 @@ import java.util.Objects;
  * Discovered annotated method (D47.5, prompt 09.11; extended D49.7 09.13). A small immutable record
  * produced by an {@code AnnotationScanner} (reflective or compile-time generated). The runtime
  * registers each record with the appropriate processor — {@code @CarveProducer} → {@link
- * OndeRuntime}; {@code @CarveConsumer} → {@code ConsumerDispatcher}; {@code
- * @OndeAggregationProducer} → {@code AggregationProducerProcessor}; {@code @CarveProducer} with
+ * CarveRuntime}; {@code @CarveConsumer} → {@code ConsumerDispatcher}; {@code
+ * @CarveAggregationProducer} → {@code AggregationProducerProcessor}; {@code @CarveProducer} with
  * non-empty {@code coSigners}/{@code thresholdSigners} → multi-party invoker (D49.7).
  *
  * @param kind which annotation triggered the discovery

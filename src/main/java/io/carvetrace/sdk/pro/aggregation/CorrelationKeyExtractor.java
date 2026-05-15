@@ -21,7 +21,7 @@ import io.carvetrace.protocol.event.CarveEvent;
  * <p>Implementations may parse JSON, decode protobuf, hash a sub-region of the payload, or invoke a
  * domain-specific decoder — the SDK does not prescribe a payload format. Framework integrations
  * (Spring, Quarkus, etc.) bridge the {@code correlationKey} string from
- * {@code @OndeAggregationProducer} to a concrete extractor.
+ * {@code @CarveAggregationProducer} to a concrete extractor.
  */
 @FunctionalInterface
 public interface CorrelationKeyExtractor {

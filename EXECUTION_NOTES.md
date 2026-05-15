@@ -68,9 +68,9 @@ Kafka, …) in v0.1.x:
   + `Future.get(timeout)` for synchronous semantics, plus
   `CircuitBreaker` to fail fast on sustained failures). Builder lets
   customers override any of the three Resilience4j configs and supply
-  an `OndeMetrics` sink + a logical sink id.
+  an `CarveMetrics` sink + a logical sink id.
 
-`OndeMetrics` (D47.6) gained three resilience methods + a `SinkStats`
+`CarveMetrics` (D47.6) gained three resilience methods + a `SinkStats`
 record (D54.9): `recordSinkRetry(sinkId, success)`,
 `recordSinkTimeout(sinkId)`,
 `recordSinkCircuitBreakerTransition(sinkId, fromState, toState)`. The
@@ -84,7 +84,7 @@ prompt 09.05 metric-name surface.
 
 - `onde/docs/SPEC_DECISIONS.md` gains D54.7 (closure / no-op rationale +
   forward kit), D54.8 (SDK retryability matrix with conservative
-  unknown-default), D54.9 (`OndeMetrics` resilience surface).
+  unknown-default), D54.9 (`CarveMetrics` resilience surface).
 - Spec version stays at v3.1.2 — no version bump per the prompt's
   "no version bump required for D54.5 closure documentation"
   instruction.

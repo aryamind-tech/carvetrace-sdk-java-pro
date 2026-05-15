@@ -10,7 +10,7 @@
  */
 package io.carvetrace.sdk.pro.runtime.internal;
 
-import io.carvetrace.sdk.annotations.OndeAggregationProducer;
+import io.carvetrace.sdk.annotations.CarveAggregationProducer;
 import io.carvetrace.sdk.annotations.CarveConsumer;
 import io.carvetrace.sdk.annotations.CarveProducer;
 import io.carvetrace.sdk.pro.runtime.AnnotatedMethod;
@@ -28,7 +28,7 @@ import java.util.Objects;
  * <h2>Naming conventions for v0.1.0</h2>
  *
  * <p>The annotation surface is intentionally sparse — neither {@code @CarveProducer} nor
- * {@code @OndeAggregationProducer} carries a {@code producerId} attribute. v0.1.0 derives the id
+ * {@code @CarveAggregationProducer} carries a {@code producerId} attribute. v0.1.0 derives the id
  * from the declaring class:
  *
  * <ul>
@@ -72,7 +72,7 @@ public final class ReflectiveAnnotationScanner {
     private static AnnotatedMethod inspect(Method m) {
         CarveProducer producer = m.getAnnotation(CarveProducer.class);
         CarveConsumer consumer = m.getAnnotation(CarveConsumer.class);
-        OndeAggregationProducer aggregation = m.getAnnotation(OndeAggregationProducer.class);
+        CarveAggregationProducer aggregation = m.getAnnotation(CarveAggregationProducer.class);
 
         // Mutually exclusive: a single method should carry at most one of these.
         int annotationCount =
@@ -87,7 +87,7 @@ public final class ReflectiveAnnotationScanner {
                     "Method "
                             + m
                             + " carries more than one of @CarveProducer / @CarveConsumer /"
-                            + " @OndeAggregationProducer — annotations are mutually exclusive.");
+                            + " @CarveAggregationProducer — annotations are mutually exclusive.");
         }
 
         if (producer != null) {

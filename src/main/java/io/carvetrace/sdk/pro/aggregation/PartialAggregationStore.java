@@ -10,7 +10,7 @@
  */
 package io.carvetrace.sdk.pro.aggregation;
 
-import io.carvetrace.protocol.codec.OndeEventCodec;
+import io.carvetrace.protocol.codec.CarveEventCodec;
 import io.carvetrace.protocol.event.CarveEvent;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -55,9 +55,9 @@ import org.rocksdb.RocksIterator;
  * aggregation.partial} lifecycle event format:
  *
  * <ul>
- *   <li><b>Internal codec ({@link OndeEventCodec}-based, this class).</b> Versioned binary format
+ *   <li><b>Internal codec ({@link CarveEventCodec}-based, this class).</b> Versioned binary format
  *       (version byte, UTF-counted strings, length-prefixed full {@link
- *       io.carvetrace.protocol.event.CarveEvent} bodies via {@link OndeEventCodec}). Backward-compat
+ *       io.carvetrace.protocol.event.CarveEvent} bodies via {@link CarveEventCodec}). Backward-compat
  *       sensitive — format version 1, MUST NOT change without a migration path. Optimised for
  *       in-process recovery: a restart replays this directly to reconstruct {@link PartialState}.
  *   <li><b>On-chain codec ({@link io.carvetrace.protocol.lifecycle.AggregationPartialCodec}, used by
@@ -231,7 +231,7 @@ public final class PartialAggregationStore implements AutoCloseable {
             dos.writeInt(state.received().size());
             for (Map.Entry<String, CarveEvent> e : state.received().entrySet()) {
                 dos.writeUTF(e.getKey());
-                byte[] body = OndeEventCodec.encode(e.getValue());
+                byte[] body = CarveEventCodec.encode(e.getValue());
                 dos.writeInt(body.length);
                 dos.write(body);
             }
@@ -260,7 +260,7 @@ public final class PartialAggregationStore implements AutoCloseable {
                 int len = dis.readInt();
                 byte[] body = new byte[len];
                 dis.readFully(body);
-                CarveEvent event = OndeEventCodec.decode(body);
+                CarveEvent event = CarveEventCodec.decode(body);
                 received.put(name, event);
             }
             return new PartialState(correlationKey, received);

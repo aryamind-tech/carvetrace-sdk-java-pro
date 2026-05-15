@@ -24,7 +24,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Runtime for the {@code @OndeAggregationProducer} contract (T11/T12). Receives input events from
+ * Runtime for the {@code @CarveAggregationProducer} contract (T11/T12). Receives input events from
  * each declared input log, persists per-window join state in {@link PartialAggregationStore}, and —
  * once every input for a window has arrived — invokes the user {@link AggregationHandler} and
  * writes its output via an {@link EventProducer}.
@@ -77,7 +77,7 @@ public final class AggregationProducerProcessor implements AutoCloseable {
         this.keyExtractor = b.keyExtractor;
         // D44.8 (F-18 closure) — default to noop() so existing call sites that don't wire a
         // lifecycle emitter keep the pre-09.07.1.3 behaviour. Production wiring passes
-        // DefaultPartialAggregationEmitter over OndeRuntime::emitLifecycle.
+        // DefaultPartialAggregationEmitter over CarveRuntime::emitLifecycle.
         this.partialEmitter =
                 b.partialEmitter != null ? b.partialEmitter : PartialAggregationEmitter.noop();
         int stripeCount = Math.max(1, Runtime.getRuntime().availableProcessors() * 4);
@@ -372,7 +372,7 @@ public final class AggregationProducerProcessor implements AutoCloseable {
          * closure). Optional — defaults to {@link PartialAggregationEmitter#noop()} for backward
          * compat with pre-09.07.1.3 call sites that don't wire a lifecycle chain. Production
          * deployments pass {@link DefaultPartialAggregationEmitter} backed by {@code
-         * OndeRuntime::emitLifecycle}.
+         * CarveRuntime::emitLifecycle}.
          */
         public Builder partialEmitter(PartialAggregationEmitter emitter) {
             this.partialEmitter = Objects.requireNonNull(emitter, "emitter");

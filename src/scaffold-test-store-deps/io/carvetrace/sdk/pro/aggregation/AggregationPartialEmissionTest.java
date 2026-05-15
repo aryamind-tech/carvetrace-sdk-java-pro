@@ -353,7 +353,7 @@ class AggregationPartialEmissionTest {
      * Capturing emitter — also delegates to {@link DefaultPartialAggregationEmitter}'s encoding
      * pipeline so the captured {@code payload} matches the production on-chain bytes exactly. The
      * embedded {@link DefaultPartialAggregationEmitter} routes the would-be lifecycle write into
-     * our capture lambda instead of {@code OndeRuntime::emitLifecycle}, so the assertion surface
+     * our capture lambda instead of {@code CarveRuntime::emitLifecycle}, so the assertion surface
      * is full-fidelity without needing a runtime instance.
      */
     private static final class CapturingEmitter implements PartialAggregationEmitter {

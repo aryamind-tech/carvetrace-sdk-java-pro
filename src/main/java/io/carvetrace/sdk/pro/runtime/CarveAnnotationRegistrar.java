@@ -27,14 +27,14 @@ import java.util.function.Consumer;
 
 /**
  * Registry that wires {@link ReflectiveAnnotationScanner} discoveries into a running
- * {@link OndeRuntime} (D47.4 / D47.5, prompt 09.11). PUBLIC API — Spring Boot integrations and
+ * {@link CarveRuntime} (D47.4 / D47.5, prompt 09.11). PUBLIC API — Spring Boot integrations and
  * plain-Java apps both call this to register their annotated beans at startup.
  *
  * <h2>Usage</h2>
  *
  * <pre>{@code
- * OndeRuntime runtime = OndeRuntime.builder()...build();
- * OndeAnnotationRegistrar registrar = new OndeAnnotationRegistrar(runtime);
+ * CarveRuntime runtime = CarveRuntime.builder()...build();
+ * CarveAnnotationRegistrar registrar = new CarveAnnotationRegistrar(runtime);
  * registrar.register(myPaymentProducerBean);
  * registrar.register(myOrderConsumerBean);
  * // produced events flow through runtime.invokeProducer; consumer events flow through
@@ -46,7 +46,7 @@ import java.util.function.Consumer;
  * <p>{@link #register(Object)} emits a {@code producer.registered} lifecycle event the first
  * time it discovers each {@code @CarveProducer} producer-id; subsequent calls for the same
  * producer-id are idempotent. Each {@code @CarveConsumer} dispatcher is wired with a composed
- * error reporter that BOTH increments {@link OndeMetrics#recordConsumerError(String)} AND emits
+ * error reporter that BOTH increments {@link CarveMetrics#recordConsumerError(String)} AND emits
  * a {@code consumer.error} lifecycle event built from
  * {@link RuntimeLifecycleCodec#encodeError(String, byte[], String, String, long)}. The
  * dispatcher's {@code halted} guard (D47.2c) ensures a failed consumer stops accepting events
@@ -62,29 +62,29 @@ import java.util.function.Consumer;
  * @Configuration
  * public class OndeConfig {
  *     @Bean
- *     OndeRuntime ondeRuntime(...) { return OndeRuntime.builder()...build(); }
+ *     CarveRuntime ondeRuntime(...) { return CarveRuntime.builder()...build(); }
  *
  *     @Bean
- *     OndeAnnotationRegistrar ondeRegistrar(OndeRuntime rt, ApplicationContext ctx) {
- *         OndeAnnotationRegistrar r = new OndeAnnotationRegistrar(rt);
+ *     CarveAnnotationRegistrar ondeRegistrar(CarveRuntime rt, ApplicationContext ctx) {
+ *         CarveAnnotationRegistrar r = new CarveAnnotationRegistrar(rt);
  *         ctx.getBeansOfType(Object.class).values().forEach(r::register);
  *         return r;
  *     }
  * }
  * }</pre>
  */
-public final class OndeAnnotationRegistrar {
+public final class CarveAnnotationRegistrar {
 
-    private final OndeRuntime runtime;
+    private final CarveRuntime runtime;
     private final Map<String, ConsumerDispatcher> consumerDispatchers = new HashMap<>();
 
-    public OndeAnnotationRegistrar(OndeRuntime runtime) {
+    public CarveAnnotationRegistrar(CarveRuntime runtime) {
         this.runtime = Objects.requireNonNull(runtime, "runtime");
     }
 
     /**
      * Scan {@code bean} for {@code @CarveProducer} and {@code @CarveConsumer} methods; register each
-     * with the runtime. Methods carrying {@code @OndeAggregationProducer} are skipped here — they
+     * with the runtime. Methods carrying {@code @CarveAggregationProducer} are skipped here — they
      * are handled by {@code AggregationProducerProcessor} (09.08); applications wire that
      * separately.
      *
@@ -140,7 +140,7 @@ public final class OndeAnnotationRegistrar {
     /**
      * D47.1c — emit a {@code producer.registered} lifecycle event the FIRST time we see
      * {@code producerId}; idempotent on subsequent calls. The runtime owns the
-     * registered-set state ({@link OndeRuntime#markProducerRegistered(String)}) so the
+     * registered-set state ({@link CarveRuntime#markProducerRegistered(String)}) so the
      * shutdown lifecycle participation (D47.4c) can fan out matching {@code producer.suspended}
      * events without the registrar having to expose its registration history.
      *
@@ -204,7 +204,7 @@ public final class OndeAnnotationRegistrar {
                             throw new IllegalStateException(
                                     "Ordering.AGGREGATION on @CarveConsumer is reserved for the"
                                             + " aggregation producer runtime; use"
-                                            + " @OndeAggregationProducer instead.");
+                                            + " @CarveAggregationProducer instead.");
                 };
 
         // D47.2c (F-16 closure, prompt 09.07.1.1 Phase 3) — composed reporter: metric counter

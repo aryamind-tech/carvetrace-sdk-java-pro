@@ -745,7 +745,7 @@ public final class CaffeineReorderBuffer implements ReorderBuffer {
         /**
          * F-STORE-QUERY-ERGONOMICS item 14 — wire all three drop sinks (failureSink, auditSink,
          * decommissionedSink) to additionally emit a {@code consumer.error} lifecycle event via
-         * the supplied {@link io.carvetrace.sdk.pro.runtime.OndeRuntime}. Without this method the
+         * the supplied {@link io.carvetrace.sdk.pro.runtime.CarveRuntime}. Without this method the
          * default sinks log only, and dropped events are silently lost from the audit trail
          * (D44.2 anti-pattern). With this method the lifecycle event carries the dropped event's
          * hash, a synthetic exception class describing the drop reason, and the failed-at HLC —
@@ -757,7 +757,7 @@ public final class CaffeineReorderBuffer implements ReorderBuffer {
          * the lifecycle emission. Customisable in production via the auto-config.
          */
         public Builder consumerErrorEmitter(
-                io.carvetrace.sdk.pro.runtime.OndeRuntime runtime, String consumerId) {
+                io.carvetrace.sdk.pro.runtime.CarveRuntime runtime, String consumerId) {
             Objects.requireNonNull(runtime, "runtime");
             Objects.requireNonNull(consumerId, "consumerId");
             Consumer<CausalTimeoutException> existingFailure = this.failureSink;
@@ -811,7 +811,7 @@ public final class CaffeineReorderBuffer implements ReorderBuffer {
      * break the underlying drop path.
      */
     static void emitConsumerErrorFromTimeout(
-            io.carvetrace.sdk.pro.runtime.OndeRuntime runtime,
+            io.carvetrace.sdk.pro.runtime.CarveRuntime runtime,
             String consumerId,
             CausalTimeoutException ex) {
         try {
@@ -833,7 +833,7 @@ public final class CaffeineReorderBuffer implements ReorderBuffer {
     }
 
     static void emitConsumerErrorFromAudit(
-            io.carvetrace.sdk.pro.runtime.OndeRuntime runtime,
+            io.carvetrace.sdk.pro.runtime.CarveRuntime runtime,
             String consumerId,
             TimedOutEvent timed) {
         try {
@@ -857,7 +857,7 @@ public final class CaffeineReorderBuffer implements ReorderBuffer {
     }
 
     static void emitConsumerErrorFromDecommissioned(
-            io.carvetrace.sdk.pro.runtime.OndeRuntime runtime,
+            io.carvetrace.sdk.pro.runtime.CarveRuntime runtime,
             String consumerId,
             DecommissionedDependency drop) {
         try {

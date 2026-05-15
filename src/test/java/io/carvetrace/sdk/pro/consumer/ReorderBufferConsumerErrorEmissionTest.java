@@ -22,7 +22,7 @@ import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.DecommissionedDepend
 import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.TimedOutEvent;
 import io.carvetrace.sdk.pro.persistence.internal.EmbeddedChainHeadStore;
 import io.carvetrace.sdk.pro.persistence.internal.EmbeddedConsumerCheckpointer;
-import io.carvetrace.sdk.pro.runtime.OndeRuntime;
+import io.carvetrace.sdk.pro.runtime.CarveRuntime;
 import java.nio.file.Path;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -39,18 +39,18 @@ import org.junit.jupiter.api.io.TempDir;
  * F-STORE-QUERY-ERGONOMICS item 14 — verifies that the three lifecycle-emission helpers
  * ({@code emitConsumerErrorFromTimeout}, {@code ...FromAudit}, {@code ...FromDecommissioned})
  * called by {@code Builder.consumerErrorEmitter} actually emit a {@code consumer.error}
- * lifecycle event via the supplied {@link OndeRuntime}.
+ * lifecycle event via the supplied {@link CarveRuntime}.
  *
  * <p>The Builder composition wires {@code existing-sink + lifecycle-emit} in series; this test
  * exercises the lifecycle-emit half directly via the package-private static helpers. The
  * composition order (existing-first, lifecycle-second) is trivially verifiable by inspecting
- * {@link CaffeineReorderBuffer.Builder#consumerErrorEmitter(OndeRuntime, String)}.
+ * {@link CaffeineReorderBuffer.Builder#consumerErrorEmitter(CarveRuntime, String)}.
  */
 class ReorderBufferConsumerErrorEmissionTest {
 
     @TempDir Path tmp;
 
-    private OndeRuntime runtime;
+    private CarveRuntime runtime;
     private List<CarveEvent> emittedSinkEvents;
 
     @BeforeEach
@@ -130,12 +130,12 @@ class ReorderBufferConsumerErrorEmissionTest {
     // Helpers
     // -----------------------------------------------------------------
 
-    private OndeRuntime buildRuntime(java.util.function.Consumer<CarveEvent> sink)
+    private CarveRuntime buildRuntime(java.util.function.Consumer<CarveEvent> sink)
             throws Exception {
         KeyPair kp = freshEcdsaKeyPair();
         EmbeddedChainHeadStore head = new EmbeddedChainHeadStore(tmp.resolve("h"));
         EmbeddedConsumerCheckpointer cp = new EmbeddedConsumerCheckpointer(tmp.resolve("cp"));
-        return OndeRuntime.builder()
+        return CarveRuntime.builder()
                 .chainHeadStore(head)
                 .consumerCheckpointer(cp)
                 .signer(new EventSigner(kp.getPrivate()))

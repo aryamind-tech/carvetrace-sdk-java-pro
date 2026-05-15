@@ -18,7 +18,7 @@ import io.carvetrace.sdk.EventSigner;
 import io.carvetrace.sdk.persistence.ChainHead;
 import io.carvetrace.sdk.persistence.ChainHeadStore;
 import io.carvetrace.sdk.pro.runtime.EventSink;
-import io.carvetrace.sdk.pro.runtime.OndeMetrics;
+import io.carvetrace.sdk.pro.runtime.CarveMetrics;
 import java.util.List;
 import java.util.Objects;
 
@@ -31,7 +31,7 @@ import java.util.Objects;
  * <h2>Distinct from {@code AggregationProducerProcessor}</h2>
  *
  * <p>This class is single-event-per-call: no joins, no idempotency token derivation. The
- * {@code @OndeAggregationProducer} runtime ({@code AggregationProducerProcessor}, 09.08 / D44.6)
+ * {@code @CarveAggregationProducer} runtime ({@code AggregationProducerProcessor}, 09.08 / D44.6)
  * handles those — it owns its own chain construction sequence and is NOT replaced by this class.
  *
  * <h2>Retry on CAS failure</h2>
@@ -50,7 +50,7 @@ public final class ProducerInvoker {
     private final byte[] producerKeyFingerprint;
     private final HybridLogicalClock clock;
     private final EventSink sink;
-    private final OndeMetrics metrics;
+    private final CarveMetrics metrics;
     private final int maxCasRetries;
 
     public ProducerInvoker(
@@ -59,7 +59,7 @@ public final class ProducerInvoker {
             byte[] producerKeyFingerprint,
             HybridLogicalClock clock,
             EventSink sink,
-            OndeMetrics metrics) {
+            CarveMetrics metrics) {
         this(
                 headStore,
                 signer,
@@ -76,7 +76,7 @@ public final class ProducerInvoker {
             byte[] producerKeyFingerprint,
             HybridLogicalClock clock,
             EventSink sink,
-            OndeMetrics metrics,
+            CarveMetrics metrics,
             int maxCasRetries) {
         this.headStore = Objects.requireNonNull(headStore, "headStore");
         this.signer = Objects.requireNonNull(signer, "signer");

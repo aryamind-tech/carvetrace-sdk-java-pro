@@ -227,7 +227,7 @@ public final class EventProducer {
          * #payload}.
          *
          * <p>The SDK does NOT fetch the referenced content — customer storage is authoritative.
-         * Applications hash their content with {@link io.carvetrace.protocol.content.OndeContent#hash}
+         * Applications hash their content with {@link io.carvetrace.protocol.content.CarveContent#hash}
          * (or any SHA-256 streaming primitive) and pass the digest plus URI plus size plus type.
          */
         public WriteRequestBuilder contentRef(io.carvetrace.protocol.content.ContentRef ref) {

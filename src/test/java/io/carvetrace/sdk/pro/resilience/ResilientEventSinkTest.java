@@ -28,7 +28,7 @@ import io.github.resilience4j.retry.RetryConfig;
 import io.github.resilience4j.timelimiter.TimeLimiterConfig;
 import io.carvetrace.protocol.event.CarveEvent;
 import io.carvetrace.sdk.pro.runtime.EventSink;
-import io.carvetrace.sdk.pro.runtime.OndeMetrics;
+import io.carvetrace.sdk.pro.runtime.CarveMetrics;
 import java.io.IOException;
 import java.net.SocketException;
 import java.time.Duration;
@@ -192,7 +192,7 @@ class ResilientEventSinkTest {
                 .when(slowSink)
                 .accept(any());
 
-        OndeMetrics metrics = new OndeMetrics();
+        CarveMetrics metrics = new CarveMetrics();
         try (ResilientEventSink resilient = ResilientEventSink.builder(slowSink)
                 .sinkId("timeout-test")
                 .retryConfig(noRetry)
@@ -218,7 +218,7 @@ class ResilientEventSinkTest {
                 .when(mockSink)
                 .accept(any());
 
-        OndeMetrics metrics = new OndeMetrics();
+        CarveMetrics metrics = new CarveMetrics();
         try (ResilientEventSink resilient = ResilientEventSink.builder(mockSink)
                 .sinkId("metrics-success-test")
                 .metrics(metrics)
@@ -226,7 +226,7 @@ class ResilientEventSinkTest {
             resilient.accept(mock(CarveEvent.class));
         }
 
-        OndeMetrics.SinkStats stats = metrics.snapshotSink("metrics-success-test");
+        CarveMetrics.SinkStats stats = metrics.snapshotSink("metrics-success-test");
         assertThat(stats.retrySuccesses()).isEqualTo(1);
         assertThat(stats.retryFailures()).isZero();
     }
@@ -236,7 +236,7 @@ class ResilientEventSinkTest {
         EventSink mockSink = mock(EventSink.class);
         doThrow(new SocketException("always")).when(mockSink).accept(any());
 
-        OndeMetrics metrics = new OndeMetrics();
+        CarveMetrics metrics = new CarveMetrics();
         try (ResilientEventSink resilient = ResilientEventSink.builder(mockSink)
                 .sinkId("metrics-failure-test")
                 .metrics(metrics)
@@ -245,7 +245,7 @@ class ResilientEventSinkTest {
                     .isInstanceOf(SocketException.class);
         }
 
-        OndeMetrics.SinkStats stats = metrics.snapshotSink("metrics-failure-test");
+        CarveMetrics.SinkStats stats = metrics.snapshotSink("metrics-failure-test");
         assertThat(stats.retryFailures()).isEqualTo(1);
         assertThat(stats.retrySuccesses()).isZero();
     }
@@ -263,7 +263,7 @@ class ResilientEventSinkTest {
         EventSink mockSink = mock(EventSink.class);
         doThrow(new SocketException("down")).when(mockSink).accept(any());
 
-        OndeMetrics metrics = new OndeMetrics();
+        CarveMetrics metrics = new CarveMetrics();
         try (ResilientEventSink resilient = ResilientEventSink.builder(mockSink)
                 .sinkId("metrics-cb-test")
                 .retryConfig(noRetry)
@@ -287,7 +287,7 @@ class ResilientEventSinkTest {
         EventSink mockSink = mock(EventSink.class);
         doNothing().when(mockSink).accept(any());
 
-        OndeMetrics metrics = new OndeMetrics();
+        CarveMetrics metrics = new CarveMetrics();
         try (ResilientEventSink resilient = ResilientEventSink.builder(mockSink)
                 .sinkId("first-try-test")
                 .metrics(metrics)
@@ -295,7 +295,7 @@ class ResilientEventSinkTest {
             resilient.accept(mock(CarveEvent.class));
         }
 
-        OndeMetrics.SinkStats stats = metrics.snapshotSink("first-try-test");
+        CarveMetrics.SinkStats stats = metrics.snapshotSink("first-try-test");
         assertThat(stats.retrySuccesses()).isZero();
         assertThat(stats.retryFailures()).isZero();
         verify(mockSink, atLeastOnce()).accept(any());

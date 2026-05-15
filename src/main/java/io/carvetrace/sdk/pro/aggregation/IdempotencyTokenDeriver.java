@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Derives the deterministic idempotency token for an {@code @OndeAggregationProducer} output
+ * Derives the deterministic idempotency token for an {@code @CarveAggregationProducer} output
  * event from its set of input event hashes (D44.3, prompt 09.08).
  *
  * <pre>

@@ -22,7 +22,7 @@ import io.carvetrace.sdk.multiparty.MultiPartyEventSigner;
 import io.carvetrace.sdk.persistence.ChainHead;
 import io.carvetrace.sdk.pro.persistence.internal.EmbeddedChainHeadStore;
 import io.carvetrace.sdk.pro.runtime.EventSink;
-import io.carvetrace.sdk.pro.runtime.OndeMetrics;
+import io.carvetrace.sdk.pro.runtime.CarveMetrics;
 import io.carvetrace.verify.chain.MultiPartySignatureVerifier;
 import io.carvetrace.verify.chain.MultiPartySignatureVerifier.MultiPartyVerificationResult;
 import java.nio.file.Path;
@@ -93,7 +93,7 @@ class MultiPartySigningE2ETest {
                 new EmbeddedChainHeadStore(tmp.resolve("head"))) {
             List<CarveEvent> captured = new ArrayList<>();
             EventSink sink = captured::add;
-            OndeMetrics metrics = new OndeMetrics();
+            CarveMetrics metrics = new CarveMetrics();
             HybridLogicalClock clock = new HybridLogicalClock();
 
             MultiPartyProducerInvoker invoker =

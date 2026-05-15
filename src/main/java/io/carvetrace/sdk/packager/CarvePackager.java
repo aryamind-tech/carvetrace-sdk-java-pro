@@ -12,9 +12,9 @@ package io.carvetrace.sdk.packager;
 
 import com.google.protobuf.ByteString;
 import io.carvetrace.verify.MerkleTree;
-import io.carvetrace.verify.gen.OwpFileWriter;
+import io.carvetrace.verify.gen.CtpFileWriter;
 import io.carvetrace.verify.spec.ChainProof;
-import io.carvetrace.verify.spec.OndeWitnessProof;
+import io.carvetrace.verify.spec.CtpWitnessProof;
 import io.carvetrace.verify.spec.ProducerIdentity;
 import io.carvetrace.verify.spec.ProofSubject;
 import io.carvetrace.verify.spec.SchemaRegistry;
@@ -44,7 +44,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Cryptographic core of Onde Witness. Receives {@link RawEvent}s from an {@link EventSource},
  * batches them into rotation windows, and on each rotation builds a complete {@link
- * OndeWitnessProof} that it signs with the configured {@link WitnessIdentity} and writes via the
+ * CtpWitnessProof} that it signs with the configured {@link WitnessIdentity} and writes via the
  * configured {@link CarvePackagerWriter}.
  *
  * <h2>Threading</h2>
@@ -185,13 +185,13 @@ public final class CarvePackager implements AutoCloseable {
         long toHlc = currentBufferEndHlc;
         int eventCount = currentLeaves.size();
 
-        OndeWitnessProof signedProof =
+        CtpWitnessProof signedProof =
                 buildAndSignProof(fromHash, root, fromHlc, toHlc, eventCount);
         byte[] owpBytes;
         try {
-            owpBytes = OwpFileWriter.encode(signedProof);
+            owpBytes = CtpFileWriter.encode(signedProof);
         } catch (IOException e) {
-            throw new CarvePackagerException("OwpFileWriter.encode failed", e);
+            throw new CarvePackagerException("CtpFileWriter.encode failed", e);
         }
         String key = buildOutputKey(fromHlc, toHlc);
         try {
@@ -217,7 +217,7 @@ public final class CarvePackager implements AutoCloseable {
         currentBufferStartTimeMs = -1L;
     }
 
-    private OndeWitnessProof buildAndSignProof(
+    private CtpWitnessProof buildAndSignProof(
             byte[] fromHash, byte[] toHash, long fromHlc, long toHlc, int eventCount) {
         ProofSubject subject =
                 ProofSubject.newBuilder()
@@ -251,8 +251,8 @@ public final class CarvePackager implements AutoCloseable {
                         .setCompleteness(VerificationStatus.VERIFIED)
                         .setSummary("External Mode: Onde Witness self-attested clean proof")
                         .build();
-        OndeWitnessProof unsigned =
-                OndeWitnessProof.newBuilder()
+        CtpWitnessProof unsigned =
+                CtpWitnessProof.newBuilder()
                         .setVersion(OWP_VERSION_PACKED)
                         .setGeneratedAtHlc(toHlc)
                         .setSubject(subject)

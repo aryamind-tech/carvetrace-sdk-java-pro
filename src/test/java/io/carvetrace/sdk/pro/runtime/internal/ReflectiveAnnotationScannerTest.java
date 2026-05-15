@@ -13,7 +13,7 @@ package io.carvetrace.sdk.pro.runtime.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.carvetrace.sdk.annotations.OndeAggregationProducer;
+import io.carvetrace.sdk.annotations.CarveAggregationProducer;
 import io.carvetrace.sdk.annotations.CarveConsumer;
 import io.carvetrace.sdk.annotations.CarveProducer;
 import io.carvetrace.sdk.annotations.Ordering;
@@ -36,7 +36,7 @@ class ReflectiveAnnotationScannerTest {
     }
 
     static final class JoinAggregator {
-        @OndeAggregationProducer(
+        @CarveAggregationProducer(
                 inputs = {"a", "b"},
                 output = "ab",
                 correlationKey = "id")

@@ -20,7 +20,7 @@ import java.util.Objects;
  * @param instanceId stable, human-readable identifier for the deployment (e.g. {@code
  *     "witness-prod-eu-1"}); also surfaces in {@code ProofSubject.producer_id}.
  * @param signingKey ECDSA P-256 private key used by the proof generator to sign the canonical
- *     fields 1–8 of {@code OndeWitnessProof}.
+ *     fields 1–8 of {@code CtpWitnessProof}.
  * @param verifyingKey corresponding public key — used at proof-build time to fill {@code
  *     ProducerIdentity.public_key_pem} so verifiers can recompute the fingerprint without an
  *     out-of-band key lookup.

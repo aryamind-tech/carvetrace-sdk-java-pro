@@ -21,7 +21,7 @@ import io.carvetrace.sdk.multiparty.MultiPartySignedEvent;
 import io.carvetrace.sdk.persistence.ChainHead;
 import io.carvetrace.sdk.persistence.ChainHeadStore;
 import io.carvetrace.sdk.pro.runtime.EventSink;
-import io.carvetrace.sdk.pro.runtime.OndeMetrics;
+import io.carvetrace.sdk.pro.runtime.CarveMetrics;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -55,7 +55,7 @@ public final class MultiPartyProducerInvoker {
     private final byte[] primaryFingerprint;
     private final HybridLogicalClock clock;
     private final EventSink sink;
-    private final OndeMetrics metrics;
+    private final CarveMetrics metrics;
     private final MultiPartySignerRegistry registry;
     private final int maxCasRetries;
 
@@ -65,7 +65,7 @@ public final class MultiPartyProducerInvoker {
             byte[] primaryFingerprint,
             HybridLogicalClock clock,
             EventSink sink,
-            OndeMetrics metrics,
+            CarveMetrics metrics,
             MultiPartySignerRegistry registry) {
         this(
                 headStore,
@@ -84,7 +84,7 @@ public final class MultiPartyProducerInvoker {
             byte[] primaryFingerprint,
             HybridLogicalClock clock,
             EventSink sink,
-            OndeMetrics metrics,
+            CarveMetrics metrics,
             MultiPartySignerRegistry registry,
             int maxCasRetries) {
         this.headStore = Objects.requireNonNull(headStore, "headStore");

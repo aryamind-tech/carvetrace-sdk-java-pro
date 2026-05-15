@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Phase 8 acceptance criterion (09.11): the annotation runtime ({@link OndeRuntime} →
+ * Phase 8 acceptance criterion (09.11): the annotation runtime ({@link CarveRuntime} →
  * {@code ProducerInvoker}) is a thin wrapper around the protocol-defined chain construction, NOT a
  * parallel implementation. This test proves byte-identity by constructing the same chain two ways:
  *
@@ -42,7 +42,7 @@ import org.junit.jupiter.api.io.TempDir;
  *       {@link EventSigner}. This is what the protocol mandates byte-precisely (§3.3 of the v3.0
  *       technical spec).
  *   <li><b>Annotation runtime path</b> — drive the same payload sequence through
- *       {@link OndeRuntime#invokeProducer} (which runs through {@code ProducerInvoker} under
+ *       {@link CarveRuntime#invokeProducer} (which runs through {@code ProducerInvoker} under
  *       the hood, the same internal class the annotation registrar uses for {@code @CarveProducer}
  *       method calls).
  * </ol>
@@ -76,8 +76,8 @@ class AnnotationVsDirectApiByteIdentityTest {
         EmbeddedConsumerCheckpointer cp = new EmbeddedConsumerCheckpointer(tmp.resolve("cp"));
         List<CarveEvent> sinkEvents =
                 java.util.Collections.synchronizedList(new ArrayList<>());
-        OndeRuntime runtime =
-                OndeRuntime.builder()
+        CarveRuntime runtime =
+                CarveRuntime.builder()
                         .chainHeadStore(head)
                         .consumerCheckpointer(cp)
                         .signer(signer)

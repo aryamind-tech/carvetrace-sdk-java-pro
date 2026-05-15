@@ -22,7 +22,7 @@ import io.carvetrace.sdk.multiparty.MultiPartyEventSigner;
 import io.carvetrace.sdk.persistence.ChainHead;
 import io.carvetrace.sdk.pro.persistence.internal.EmbeddedChainHeadStore;
 import io.carvetrace.sdk.pro.runtime.EventSink;
-import io.carvetrace.sdk.pro.runtime.OndeMetrics;
+import io.carvetrace.sdk.pro.runtime.CarveMetrics;
 import io.carvetrace.verify.chain.MultiPartySignatureVerifier;
 import io.carvetrace.verify.chain.MultiPartySignatureVerifier.MultiPartyVerificationResult;
 import java.nio.file.Path;
@@ -89,7 +89,7 @@ class MultiPartyProducerInvokerTest {
                 new EmbeddedChainHeadStore(tmp.resolve("head"));
         List<CarveEvent> sinkEvents = new ArrayList<>();
         EventSink sink = sinkEvents::add;
-        OndeMetrics metrics = new OndeMetrics();
+        CarveMetrics metrics = new CarveMetrics();
         HybridLogicalClock clock = new HybridLogicalClock();
 
         MultiPartyProducerInvoker invoker =
@@ -148,7 +148,7 @@ class MultiPartyProducerInvokerTest {
         EmbeddedChainHeadStore headStore =
                 new EmbeddedChainHeadStore(tmp.resolve("head"));
         EventSink sink = e -> {};
-        OndeMetrics metrics = new OndeMetrics();
+        CarveMetrics metrics = new CarveMetrics();
         HybridLogicalClock clock = new HybridLogicalClock();
 
         MultiPartyProducerInvoker invoker =
@@ -193,7 +193,7 @@ class MultiPartyProducerInvokerTest {
                         primary.fingerprint,
                         new HybridLogicalClock(),
                         e -> {},
-                        new OndeMetrics(),
+                        new CarveMetrics(),
                         reg);
         assertThatThrownBy(
                         () ->
@@ -232,7 +232,7 @@ class MultiPartyProducerInvokerTest {
                         primary.fingerprint,
                         clock,
                         e -> {},
-                        new OndeMetrics(),
+                        new CarveMetrics(),
                         reg);
 
         CarveEvent annotEvent =
