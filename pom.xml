@@ -186,6 +186,18 @@
             <version>${resilience4j.version}</version>
         </dependency>
 
+        <!-- v0.2.11 — AWS SDK S3 for S3AnchorPublisher. Optional : customers wiring
+             external anchor publication to a non-S3 destination (file, webhook,
+             syslog) do not pay this transitive cost. The class S3AnchorPublisher
+             compiles against these types but is wired by reflection-free guarded
+             code paths in the Spring autoconfig. -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>2.25.59</version>
+            <optional>true</optional>
+        </dependency>
+
         <!-- Test scope -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
