@@ -8,20 +8,20 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.sdk.pro.compound;
+package com.carvetrace.sdk.pro.compound;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.carvetrace.protocol.compound.SubEventReference;
-import io.carvetrace.protocol.event.EventHash;
-import io.carvetrace.protocol.event.CarveEvent;
-import io.carvetrace.sdk.compound.CompoundEvent;
-import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.carvetrace.store.crypto.KeyManager;
-import io.carvetrace.store.producer.ProducerContext;
-import io.carvetrace.verify.chain.ChainVerificationResult;
-import io.carvetrace.verify.chain.ChainVerifier;
+import com.carvetrace.protocol.compound.SubEventReference;
+import com.carvetrace.protocol.event.EventHash;
+import com.carvetrace.protocol.event.CarveEvent;
+import com.carvetrace.sdk.compound.CompoundEvent;
+import com.carvetrace.sdk.pro.producer.EventProducer;
+import com.carvetrace.store.crypto.KeyManager;
+import com.carvetrace.store.producer.ProducerContext;
+import com.carvetrace.verify.chain.ChainVerificationResult;
+import com.carvetrace.verify.chain.ChainVerifier;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.security.KeyPair;

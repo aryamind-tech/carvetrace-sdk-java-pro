@@ -8,18 +8,18 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.sdk.pro.producer;
+package com.carvetrace.sdk.pro.producer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.carvetrace.protocol.event.CarveEvent;
-import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.carvetrace.store.crypto.KeyManager;
-import io.carvetrace.store.internal.index.IndexManager;
-import io.carvetrace.store.internal.index.RocksDbIndex;
-import io.carvetrace.store.producer.ProducerContext;
-import io.carvetrace.store.query.QueryBuilder;
-import io.carvetrace.store.query.QueryResult;
+import com.carvetrace.protocol.event.CarveEvent;
+import com.carvetrace.sdk.pro.producer.EventProducer;
+import com.carvetrace.store.crypto.KeyManager;
+import com.carvetrace.store.internal.index.IndexManager;
+import com.carvetrace.store.internal.index.RocksDbIndex;
+import com.carvetrace.store.producer.ProducerContext;
+import com.carvetrace.store.query.QueryBuilder;
+import com.carvetrace.store.query.QueryResult;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.security.KeyPair;

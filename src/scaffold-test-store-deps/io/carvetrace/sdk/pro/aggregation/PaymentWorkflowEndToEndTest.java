@@ -8,15 +8,15 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.sdk.pro.aggregation;
+package com.carvetrace.sdk.pro.aggregation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.carvetrace.protocol.event.EventHash;
-import io.carvetrace.protocol.event.CarveEvent;
-import io.carvetrace.sdk.aggregation.DeduplicationIndex;
-import io.carvetrace.store.cas.CasStore;
-import io.carvetrace.store.internal.aggregation.StoreBackedDeduplicationIndex;
+import com.carvetrace.protocol.event.EventHash;
+import com.carvetrace.protocol.event.CarveEvent;
+import com.carvetrace.sdk.aggregation.DeduplicationIndex;
+import com.carvetrace.store.cas.CasStore;
+import com.carvetrace.store.internal.aggregation.StoreBackedDeduplicationIndex;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;

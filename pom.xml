@@ -18,7 +18,7 @@
       the requirement.
     -->
 
-    <groupId>io.carvetrace</groupId>
+    <groupId>com.carvetrace</groupId>
     <artifactId>carvetrace-sdk-java-pro</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
@@ -129,20 +129,20 @@
           the layering.
         -->
         <dependency>
-            <groupId>ma.aryamind.carvetrace</groupId>
+            <groupId>com.carvetrace</groupId>
             <artifactId>carvetrace-sdk-java-core</artifactId>
             <version>${carvetrace-sdk-core.version}</version>
         </dependency>
 
         <dependency>
-            <groupId>ma.aryamind.carvetrace</groupId>
+            <groupId>com.carvetrace</groupId>
             <artifactId>carvetrace-protocol</artifactId>
             <version>${carvetrace-protocol.version}</version>
         </dependency>
 
         <!--
           Carry-over license-boundary item from D20: pro depends on
-          io.carvetrace.store.producer.ProducerContext (BUSL carvetrace-store) at
+          com.carvetrace.store.producer.ProducerContext (BUSL carvetrace-store) at
           compile because EventProducer wraps it. Pro and carvetrace-store
           are both proprietary, so this dependency is internally
           consistent — unlike the prior arrangement where the Apache
@@ -200,7 +200,7 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>ma.aryamind.carvetrace</groupId>
+            <groupId>com.carvetrace</groupId>
             <artifactId>carvetrace-verify</artifactId>
             <version>${carvetrace-verify.version}</version>
         </dependency>

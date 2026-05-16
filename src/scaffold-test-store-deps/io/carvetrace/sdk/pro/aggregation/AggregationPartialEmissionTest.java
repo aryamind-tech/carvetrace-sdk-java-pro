@@ -8,18 +8,18 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.sdk.pro.aggregation;
+package com.carvetrace.sdk.pro.aggregation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.carvetrace.protocol.event.EventHash;
-import io.carvetrace.protocol.event.CarveEvent;
-import io.carvetrace.protocol.lifecycle.AggregationPartialCodec;
-import io.carvetrace.protocol.lifecycle.LifecycleSchemaHashes;
-import io.carvetrace.protocol.lifecycle.proto.AggregationPartial;
-import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.carvetrace.store.crypto.KeyManager;
-import io.carvetrace.store.producer.ProducerContext;
+import com.carvetrace.protocol.event.EventHash;
+import com.carvetrace.protocol.event.CarveEvent;
+import com.carvetrace.protocol.lifecycle.AggregationPartialCodec;
+import com.carvetrace.protocol.lifecycle.LifecycleSchemaHashes;
+import com.carvetrace.protocol.lifecycle.proto.AggregationPartial;
+import com.carvetrace.sdk.pro.producer.EventProducer;
+import com.carvetrace.store.crypto.KeyManager;
+import com.carvetrace.store.producer.ProducerContext;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;

@@ -8,25 +8,25 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.sdk.pro.consumer;
+package com.carvetrace.sdk.pro.consumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.carvetrace.protocol.event.EventHash;
-import io.carvetrace.protocol.event.CarveEvent;
-import io.carvetrace.protocol.lifecycle.LifecycleProducerId;
-import io.carvetrace.protocol.lifecycle.proto.LifecycleEvent;
-import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer;
-import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.DecommissionedDependency;
-import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.DeliveryDecision;
-import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.ProducerStatus;
-import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.TimedOutEvent;
-import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.TimeoutAction;
-import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.carvetrace.store.crypto.KeyManager;
-import io.carvetrace.store.producer.ProducerContext;
-import io.carvetrace.verify.chain.ChainVerificationResult;
-import io.carvetrace.verify.chain.ChainVerifier;
+import com.carvetrace.protocol.event.EventHash;
+import com.carvetrace.protocol.event.CarveEvent;
+import com.carvetrace.protocol.lifecycle.LifecycleProducerId;
+import com.carvetrace.protocol.lifecycle.proto.LifecycleEvent;
+import com.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer;
+import com.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.DecommissionedDependency;
+import com.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.DeliveryDecision;
+import com.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.ProducerStatus;
+import com.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.TimedOutEvent;
+import com.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.TimeoutAction;
+import com.carvetrace.sdk.pro.producer.EventProducer;
+import com.carvetrace.store.crypto.KeyManager;
+import com.carvetrace.store.producer.ProducerContext;
+import com.carvetrace.verify.chain.ChainVerificationResult;
+import com.carvetrace.verify.chain.ChainVerifier;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.security.KeyPair;
