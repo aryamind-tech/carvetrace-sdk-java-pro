@@ -115,10 +115,11 @@ public final class LocalTestTsa {
         tokenGen.addCertificates(new JcaCertStore(List.of(tsaCert, rootCert())));
 
         // Build the TSP request, asking for our policy OID explicitly so the response
-        // generator's acceptedPolicies check (which compares request reqPolicy against the
-        // set) passes.
+        // generator's acceptedPolicies check passes, and certReq=true so the response embeds
+        // the TSA cert chain in the SignedData (BC gates the cert embedding on certReq).
         TimeStampRequestGenerator reqGen = new TimeStampRequestGenerator();
         reqGen.setReqPolicy(POLICY_OID);
+        reqGen.setCertReq(true);
         TimeStampRequest req = reqGen.generate(
                 new ASN1ObjectIdentifier("2.16.840.1.101.3.4.2.1"), messageImprint);
 
