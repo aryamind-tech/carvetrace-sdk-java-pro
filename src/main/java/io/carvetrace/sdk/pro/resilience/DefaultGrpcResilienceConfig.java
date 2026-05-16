@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -26,9 +26,9 @@ import java.time.Duration;
  * <h2>Honest scope note (D54.7)</h2>
  *
  * <p>The SDK does <strong>not</strong> ship a gRPC client in v0.1.0 — there is no {@code
- * OndeClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code onde-sdk-java} or
- * {@code onde-sdk-java-pro}. The SDK integrates with {@code onde-store} in-process via {@link
- * io.onde.store.producer.ProducerContext} and persists chain heads through the embedded RocksDB
+ * CarvetraceClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code carvetrace-sdk-java} or
+ * {@code carvetrace-sdk-java-pro}. The SDK integrates with {@code carvetrace-store} in-process via {@link
+ * io.carvetrace.store.producer.ProducerContext} and persists chain heads through the embedded RocksDB
  * {@link io.carvetrace.sdk.pro.persistence.internal.EmbeddedChainHeadStore}. This config kit is therefore
  * a <em>forward-compatible primitive</em> for customers who later wire a remote {@link
  * io.carvetrace.sdk.pro.runtime.EventSink} (gRPC, HTTP, Kafka, …) and wrap it with {@link

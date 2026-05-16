@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -407,7 +407,7 @@ public final class CaffeineReorderBuffer implements ReorderBuffer {
 
     /**
      * Current count of buffered events — both actively counting down on TTL and lifecycle-paused.
-     * Wire to a metrics gauge as {@code onde.consumer.reorder_buffer.size}.
+     * Wire to a metrics gauge as {@code carvetrace.consumer.reorder_buffer.size}.
      */
     public long size() {
         cache.cleanUp();

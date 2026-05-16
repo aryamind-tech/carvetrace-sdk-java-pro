@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -23,8 +23,8 @@ import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.ProducerStatus;
 import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.TimedOutEvent;
 import io.carvetrace.sdk.pro.consumer.CaffeineReorderBuffer.TimeoutAction;
 import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.onde.store.crypto.KeyManager;
-import io.onde.store.producer.ProducerContext;
+import io.carvetrace.store.crypto.KeyManager;
+import io.carvetrace.store.producer.ProducerContext;
 import io.carvetrace.verify.chain.ChainVerificationResult;
 import io.carvetrace.verify.chain.ChainVerifier;
 import java.io.IOException;
@@ -266,7 +266,7 @@ class LifecycleAcceptanceTest {
         ChainVerificationResult result =
                 ChainVerifier.verify(lifecycleContext.events(), EventHash.GENESIS);
         assertThat(result)
-                .as("the lifecycle chain must verify like any other Onde chain")
+                .as("the lifecycle chain must verify like any other Carvetrace chain")
                 .isInstanceOf(ChainVerificationResult.Verified.class);
         ChainVerificationResult.Verified verified = (ChainVerificationResult.Verified) result;
         assertThat(verified.eventCount()).as("three lifecycle events written").isEqualTo(3L);

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -15,8 +15,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.carvetrace.protocol.event.EventHash;
 import io.carvetrace.protocol.event.CarveEvent;
 import io.carvetrace.sdk.aggregation.DeduplicationIndex;
-import io.onde.store.cas.CasStore;
-import io.onde.store.internal.aggregation.StoreBackedDeduplicationIndex;
+import io.carvetrace.store.cas.CasStore;
+import io.carvetrace.store.internal.aggregation.StoreBackedDeduplicationIndex;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;

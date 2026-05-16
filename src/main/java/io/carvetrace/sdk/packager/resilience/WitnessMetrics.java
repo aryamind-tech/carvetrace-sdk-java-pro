@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -20,13 +20,13 @@ package io.carvetrace.sdk.packager.resilience;
  * <p>The names match the convention from the prompt 09.05 §6 spec table:
  *
  * <ul>
- *   <li>{@code onde_witness_kafka_poll_retries_total} — emitted on each Kafka poll retry attempt.
- *   <li>{@code onde_witness_kafka_poll_failures_total} — emitted when retries are exhausted on the
+ *   <li>{@code carvetrace_witness_kafka_poll_retries_total} — emitted on each Kafka poll retry attempt.
+ *   <li>{@code carvetrace_witness_kafka_poll_failures_total} — emitted when retries are exhausted on the
  *       poll path (non-retryable surfaces never increment this counter).
- *   <li>{@code onde_witness_s3_write_retries_total} — emitted on each S3 write retry attempt.
- *   <li>{@code onde_witness_s3_write_failures_total} — emitted when retries are exhausted on the
+ *   <li>{@code carvetrace_witness_s3_write_retries_total} — emitted on each S3 write retry attempt.
+ *   <li>{@code carvetrace_witness_s3_write_failures_total} — emitted when retries are exhausted on the
  *       write path.
- *   <li>{@code onde_witness_s3_write_timeouts_total} — emitted when the configured per-attempt
+ *   <li>{@code carvetrace_witness_s3_write_timeouts_total} — emitted when the configured per-attempt
  *       timeout fires.
  * </ul>
  *

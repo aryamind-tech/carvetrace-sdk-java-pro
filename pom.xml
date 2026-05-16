@@ -7,7 +7,7 @@
 
     <!--
       Proprietary commercial SDK extensions. NOT for Maven Central.
-      Bundled with commercial Onde licenses. See LICENSE.
+      Bundled with commercial Carvetrace licenses. See LICENSE.
 
       Status: placeholder / post-MVP. The 07.06 split seeded this
       repository with the pre-split SDK's production-grade content
@@ -23,10 +23,10 @@
     <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>Onde SDK for Java — Pro</name>
+    <name>Carvetrace SDK for Java — Pro</name>
     <description>
         Proprietary commercial extensions to the Apache 2.0
-        onde-sdk-java-core: production producer (dedup-aware fluent
+        carvetrace-sdk-java-core: production producer (dedup-aware fluent
         builder), causal context propagation across virtual threads,
         consumer-side reorder buffering with lifecycle awareness,
         producer lifecycle integration, aggregation producer runtime
@@ -35,13 +35,13 @@
 
         Status: placeholder / post-MVP.
     </description>
-    <url>https://onde.io</url>
+    <url>https://carvetrace.com</url>
     <inceptionYear>2026</inceptionYear>
 
     <licenses>
         <license>
             <name>Aryamind Proprietary Commercial License</name>
-            <url>https://onde.io/licenses/commercial</url>
+            <url>https://carvetrace.com/licenses/commercial</url>
             <distribution>manual</distribution>
             <comments>Not for redistribution. See LICENSE for full terms.</comments>
         </license>
@@ -49,7 +49,7 @@
 
     <organization>
         <name>Aryamind SARL</name>
-        <url>https://onde.io</url>
+        <url>https://carvetrace.com</url>
     </organization>
 
     <properties>
@@ -59,11 +59,11 @@
         <java.version>21</java.version>
         <maven.compiler.release>21</maven.compiler.release>
 
-        <onde-sdk-core.version>0.1.0-SNAPSHOT</onde-sdk-core.version>
-        <onde-protocol.version>0.1.0-SNAPSHOT</onde-protocol.version>
+        <carvetrace-sdk-core.version>0.1.0-SNAPSHOT</carvetrace-sdk-core.version>
+        <carvetrace-protocol.version>0.1.0-SNAPSHOT</carvetrace-protocol.version>
 
-        <onde-store-server.version>0.1.0-SNAPSHOT</onde-store-server.version>
-        <onde-verify.version>0.1.0-SNAPSHOT</onde-verify.version>
+        <carvetrace-store-server.version>0.1.0-SNAPSHOT</carvetrace-store-server.version>
+        <carvetrace-verify.version>0.1.0-SNAPSHOT</carvetrace-verify.version>
         <caffeine.version>3.1.8</caffeine.version>
         <rocksdbjni.version>8.11.4</rocksdbjni.version>
         <junit.version>5.11.3</junit.version>
@@ -94,11 +94,11 @@
     <repositories>
         <!--
 
-          store-server lives in the aryamind-tech/onde-store repo. Pro
+          store-server lives in the aryamind-tech/carvetrace-store repo. Pro
 
           depends on it (see <dependency><artifactId>store-server</artifactId>
           below); so the consuming workflow must be able to resolve from
-          the onde-store GitHub Packages endpoint too.
+          the carvetrace-store GitHub Packages endpoint too.
         -->
     </repositories>
 
@@ -124,23 +124,23 @@
         <dependency>
             <groupId>ma.aryamind.carvetrace</groupId>
             <artifactId>carvetrace-sdk-java-core</artifactId>
-            <version>${onde-sdk-core.version}</version>
+            <version>${carvetrace-sdk-core.version}</version>
         </dependency>
 
         <dependency>
             <groupId>ma.aryamind.carvetrace</groupId>
             <artifactId>carvetrace-protocol</artifactId>
-            <version>${onde-protocol.version}</version>
+            <version>${carvetrace-protocol.version}</version>
         </dependency>
 
         <!--
           Carry-over license-boundary item from D20: pro depends on
-          io.carvetrace.store.producer.ProducerContext (BUSL onde-store) at
-          compile because EventProducer wraps it. Pro and onde-store
+          io.carvetrace.store.producer.ProducerContext (BUSL carvetrace-store) at
+          compile because EventProducer wraps it. Pro and carvetrace-store
           are both proprietary, so this dependency is internally
           consistent — unlike the prior arrangement where the Apache
 
-          2.0 onde-sdk-java pulled the BUSL store-server.
+          2.0 carvetrace-sdk-java pulled the BUSL store-server.
         -->
 
         <dependency>
@@ -195,7 +195,7 @@
         <dependency>
             <groupId>ma.aryamind.carvetrace</groupId>
             <artifactId>carvetrace-verify</artifactId>
-            <version>${onde-verify.version}</version>
+            <version>${carvetrace-verify.version}</version>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>

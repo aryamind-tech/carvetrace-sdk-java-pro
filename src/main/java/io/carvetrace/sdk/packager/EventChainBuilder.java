@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -76,7 +76,7 @@ public final class EventChainBuilder {
 
     /**
      * Compute the leaf hash for one event. v1 leaf model: {@code SHA-256(payload)}. No producer-key
-     * fingerprint, no schema hash — those concepts belong to Native Mode (Onde Store). Witness's
+     * fingerprint, no schema hash — those concepts belong to Native Mode (Carvetrace Store). Witness's
      * responsibility is signing the resulting Merkle tree as a unit, not chaining individual event
      * hashes.
      */

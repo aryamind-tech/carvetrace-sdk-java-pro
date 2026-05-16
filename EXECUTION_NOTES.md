@@ -1,4 +1,4 @@
-# Execution Notes — onde-sdk-java-pro
+# Execution Notes — carvetrace-sdk-java-pro
 
 Operator-facing notes that document deliberate deviations from upstream
 prompts, captured at execution time so future readers see the reasoning
@@ -8,21 +8,21 @@ without re-deriving it from commit history.
 
 ## 09.07.3 — F-13 SDK-side resilience closure (D54.5 / D54.7, 2026-05-09)
 
-The 09.07.3 prompt assumed an `OndeClient` gRPC client existed in this
+The 09.07.3 prompt assumed an `CarvetraceClient` gRPC client existed in this
 repository whose calls would be wrapped with Resilience4j retry +
 circuit-breaker + time-limiter (mirroring the 09.05 Witness-side
 pattern). Phase 0 reconnaissance disproved that assumption.
 
 ### Reconnaissance findings (canonical at 2026-05-09)
 
-- No `OndeClient.java` anywhere under `src/`.
+- No `CarvetraceClient.java` anywhere under `src/`.
 - No `*Stub*.java` / `*GrpcClient*.java` anywhere under `src/`.
 - Zero references to `io.grpc`, `ManagedChannel`, or any gRPC SDK in
   this module's main sources.
 - The `pom.xml` itself stated (pre-09.07.3) that "retry policies, schema
   registry, observability, connection pool, health endpoints — are
   deferred to post-MVP when a paying customer drives the requirement."
-- The SDK integrates with `onde-store` in-process via
+- The SDK integrates with `carvetrace-store` in-process via
   `io.carvetrace.store.producer.ProducerContext` (the pro module's
   `EventProducer.wrap(...)` takes a `ProducerContext` instance and
   drives it directly; no remote call is involved).
@@ -30,14 +30,14 @@ pattern). Phase 0 reconnaissance disproved that assumption.
   `EmbeddedChainHeadStore`. Consumer checkpoints persist via the
   embedded `EmbeddedConsumerCheckpointer`.
 - The only surface that even names "gRPC" is the `EventSink` SPI's
-  Javadoc which lists "an Onde Store node via gRPC" as one of three
+  Javadoc which lists "an Carvetrace Store node via gRPC" as one of three
   possible destinations — but no concrete remote `EventSink` ships in
   v0.1.0.
 
 ### Closure decision
 
 Per the prompt's "Critical honesty rule," option (b) was selected:
-F-13 SDK-side **closes as a no-op** at the literal "wrap OndeClient
+F-13 SDK-side **closes as a no-op** at the literal "wrap CarvetraceClient
 gRPC calls" level because there is no gRPC call site to wrap.
 Architectural-level F-13 (Resilience4j integration across the codebase)
 is **fully RESOLVED**: the Witness side received Resilience4j hardening
@@ -46,7 +46,7 @@ because the SDK does not perform network I/O.
 
 ### Forward-compatible kit shipped anyway
 
-Rather than fabricate an `OndeClient`, this prompt shipped a small
+Rather than fabricate an `CarvetraceClient`, this prompt shipped a small
 forward-compatible kit under `io.carvetrace.sdk.pro.resilience` that
 customers can opt into when they wire a remote `EventSink` (gRPC, HTTP,
 Kafka, …) in v0.1.x:
@@ -75,18 +75,18 @@ record (D54.9): `recordSinkRetry(sinkId, success)`,
 `recordSinkTimeout(sinkId)`,
 `recordSinkCircuitBreakerTransition(sinkId, fromState, toState)`. The
 Spring Boot starter's Micrometer wrapper will re-expose these as
-`onde_sdk_grpc_retries_total{sink_id=…,outcome=…}` /
-`onde_sdk_grpc_circuit_breaker_state{sink_id=…,state=…}` /
-`onde_sdk_grpc_timeouts_total{sink_id=…}` — matching the original
+`carvetrace_sdk_grpc_retries_total{sink_id=…,outcome=…}` /
+`carvetrace_sdk_grpc_circuit_breaker_state{sink_id=…,state=…}` /
+`carvetrace_sdk_grpc_timeouts_total{sink_id=…}` — matching the original
 prompt 09.05 metric-name surface.
 
 ### Spec impact
 
-- `onde/docs/SPEC_DECISIONS.md` gains D54.7 (closure / no-op rationale +
+- `carvetrace/docs/SPEC_DECISIONS.md` gains D54.7 (closure / no-op rationale +
   forward kit), D54.8 (SDK retryability matrix with conservative
   unknown-default), D54.9 (`CarveMetrics` resilience surface).
 - Spec version stays at v3.1.2 — no version bump per the prompt's
   "no version bump required for D54.5 closure documentation"
   instruction.
-- `onde-verify-python/findings.md` F-13 row updated from PARTIAL to
+- `carvetrace-verify-python/findings.md` F-13 row updated from PARTIAL to
   RESOLVED with the no-op explanation cross-referenced.

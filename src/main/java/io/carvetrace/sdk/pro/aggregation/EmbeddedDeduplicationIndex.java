@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -35,7 +35,7 @@ import org.rocksdb.WriteOptions;
 /**
  * SDK-only {@link DeduplicationIndex} implementation backed by a standalone embedded RocksDB
  * instance the SDK manages itself (D44.4). Used in deployments where the producer is not
- * connected to Onde Store and therefore has no shared CasStore — the embedded variant gives the
+ * connected to Carvetrace Store and therefore has no shared CasStore — the embedded variant gives the
  * aggregation runtime exactly-once semantics without requiring a Store deployment.
  *
  * <h2>Storage</h2>
@@ -50,7 +50,7 @@ import org.rocksdb.WriteOptions;
  *
  * <p>{@link #lookupOrInsert} is implemented as a RocksDB transaction: {@code getForUpdate}
  * acquires the row lock; if a value already exists we return it; otherwise we put the new mapping
- * and commit. The same primitive backs Onde Store's {@code cf_dedup} — interface-level behaviour
+ * and commit. The same primitive backs Carvetrace Store's {@code cf_dedup} — interface-level behaviour
  * is identical between the two implementations.
  *
  * <h2>Recovery</h2>

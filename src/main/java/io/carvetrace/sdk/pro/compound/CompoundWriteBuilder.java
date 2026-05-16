@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -27,7 +27,7 @@ import java.util.Objects;
  * Fluent builder for {@link CompoundEvent} writes (T22, prompt 03.05). The builder accumulates
  * sub-events in insertion order; {@link #send()} encodes them as one {@link
  * io.carvetrace.protocol.compound.proto.CompoundPayload}, hands the bytes to the underlying {@link
- * io.onde.store.producer.ProducerContext}, and the standard single-CAS commit path gives the atomic
+ * io.carvetrace.store.producer.ProducerContext}, and the standard single-CAS commit path gives the atomic
  * semantics — either every sub-event is on the chain, or none of them.
  *
  * <p>Usage:
@@ -60,7 +60,7 @@ import java.util.Objects;
  * <h2>Threading</h2>
  *
  * <p>The builder is not thread-safe — construct one per write. The single-writer constraint
- * inherited from {@link io.onde.store.producer.ProducerContext} still applies at {@code send()}.
+ * inherited from {@link io.carvetrace.store.producer.ProducerContext} still applies at {@code send()}.
  */
 public final class CompoundWriteBuilder {
 

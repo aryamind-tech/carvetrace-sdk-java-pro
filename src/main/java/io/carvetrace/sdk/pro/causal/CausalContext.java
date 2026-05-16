@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -34,7 +34,7 @@ import java.util.concurrent.Callable;
  *
  * <h2>Why ScopedValue and not ThreadLocal</h2>
  *
- * <p>Onde producer code typically runs on virtual threads spawned by a consumer dispatcher. {@link
+ * <p>Carvetrace producer code typically runs on virtual threads spawned by a consumer dispatcher. {@link
  * ThreadLocal} works on a virtual thread but {@link InheritableThreadLocal} does not propagate
  * cleanly across {@code Thread.ofVirtual()} boundaries inside structured concurrency, and even
  * plain ThreadLocals create a per-virtual-thread allocation that the JVM warns about. {@link

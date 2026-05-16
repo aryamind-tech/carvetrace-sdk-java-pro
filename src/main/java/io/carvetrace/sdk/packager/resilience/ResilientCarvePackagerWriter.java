@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -47,9 +47,9 @@ import org.slf4j.LoggerFactory;
  * <h2>Metric counters</h2>
  *
  * <ul>
- *   <li>{@code onde_witness_s3_write_retries_total} — bumped per retry attempt past the first.
- *   <li>{@code onde_witness_s3_write_timeouts_total} — bumped on each per-attempt timeout.
- *   <li>{@code onde_witness_s3_write_failures_total} — bumped exactly once when the retry budget is
+ *   <li>{@code carvetrace_witness_s3_write_retries_total} — bumped per retry attempt past the first.
+ *   <li>{@code carvetrace_witness_s3_write_timeouts_total} — bumped on each per-attempt timeout.
+ *   <li>{@code carvetrace_witness_s3_write_failures_total} — bumped exactly once when the retry budget is
  *       exhausted (or on a fatal classification).
  * </ul>
  *
@@ -61,9 +61,9 @@ import org.slf4j.LoggerFactory;
 public final class ResilientCarvePackagerWriter implements CarvePackagerWriter {
 
     private static final Logger LOG = LoggerFactory.getLogger(ResilientCarvePackagerWriter.class);
-    private static final String COUNTER_RETRY = "onde_witness_s3_write_retries_total";
-    private static final String COUNTER_TIMEOUT = "onde_witness_s3_write_timeouts_total";
-    private static final String COUNTER_FAILURE = "onde_witness_s3_write_failures_total";
+    private static final String COUNTER_RETRY = "carvetrace_witness_s3_write_retries_total";
+    private static final String COUNTER_TIMEOUT = "carvetrace_witness_s3_write_timeouts_total";
+    private static final String COUNTER_FAILURE = "carvetrace_witness_s3_write_failures_total";
 
     private final CarvePackagerWriter delegate;
     private final RetryPolicy policy;

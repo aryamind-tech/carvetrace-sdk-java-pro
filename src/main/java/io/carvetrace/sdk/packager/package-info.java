@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -17,7 +17,7 @@
  * <ul>
  *   <li>{@link io.carvetrace.sdk.packager.EventSource} — INPUT side. Each Witness Docker image bundles
  *       exactly one implementation, selected at build time via Maven profile. Implementations live
- *       in the sibling {@code onde-adapters} repository.
+ *       in the sibling {@code carvetrace-adapters} repository.
  *   <li>{@link io.carvetrace.sdk.packager.CarvePackagerWriter} — OUTPUT side. Multiple implementations coexist in
  *       the classpath; the active one is selected at runtime via the {@code output.type} field of
  *       {@link io.carvetrace.sdk.packager.WitnessConfig}. Implementations live in {@code

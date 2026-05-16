@@ -15,8 +15,8 @@ class WitnessMetricsTest {
     @Test
     void noop_metrics_does_nothing() {
         WitnessMetrics m = WitnessMetrics.noop();
-        m.increment("onde_witness_kafka_poll_retries_total");
-        m.increment("onde_witness_s3_write_failures_total");
+        m.increment("carvetrace_witness_kafka_poll_retries_total");
+        m.increment("carvetrace_witness_s3_write_failures_total");
         // No-throw is the contract; noop is for testing/local
         assertNotNull(m);
     }

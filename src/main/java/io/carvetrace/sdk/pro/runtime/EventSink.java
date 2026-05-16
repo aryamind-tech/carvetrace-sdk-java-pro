@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -15,7 +15,7 @@ import io.carvetrace.protocol.event.CarveEvent;
 /**
  * Pluggable destination for events emitted by the {@link CarveRuntime} (D47, prompt 09.11).
  * Implementations decide where the encoded event bytes go: a local Chronicle Queue segment, an
- * Onde Store node via gRPC, or a test fixture buffer.
+ * Carvetrace Store node via gRPC, or a test fixture buffer.
  *
  * <p>Called by the runtime AFTER a successful chain-head CAS — the event's hash is committed as
  * the producer's new head before the sink sees it. Sink failure does NOT roll back the head

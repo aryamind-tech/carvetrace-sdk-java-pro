@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -91,13 +91,13 @@ public final class ResilientEventSink implements EventSink, AutoCloseable {
                 : DefaultGrpcResilienceConfig.defaultCircuitBreakerConfig();
         TimeLimiterConfig tlc = b.timeLimiterConfig != null ? b.timeLimiterConfig
                 : DefaultGrpcResilienceConfig.defaultTimeLimiterConfig();
-        this.retry = Retry.of("onde-sdk-sink-" + sinkId, rc);
-        this.circuitBreaker = CircuitBreaker.of("onde-sdk-sink-" + sinkId, cbc);
+        this.retry = Retry.of("carvetrace-sdk-sink-" + sinkId, rc);
+        this.circuitBreaker = CircuitBreaker.of("carvetrace-sdk-sink-" + sinkId, cbc);
         this.timeoutMillis = tlc.getTimeoutDuration().toMillis();
         this.timeoutExecutor =
                 Executors.newCachedThreadPool(
                         r -> {
-                            Thread t = new Thread(r, "onde-sdk-sink-timeout-" + sinkId);
+                            Thread t = new Thread(r, "carvetrace-sdk-sink-timeout-" + sinkId);
                             t.setDaemon(true);
                             return t;
                         });

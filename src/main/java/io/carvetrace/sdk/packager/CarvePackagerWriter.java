@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -13,7 +13,7 @@ package io.carvetrace.sdk.packager;
 import java.io.IOException;
 
 /**
- * Destination for {@code .ctp} files produced by Onde Witness.
+ * Destination for {@code .ctp} files produced by Carvetrace Witness.
  *
  * <p>Implementations write {@code .ctp} files to a configured destination — local filesystem, S3,
  * GCS, Azure Blob, NFS, etc. The destination is chosen at RUNTIME via configuration, not at build

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -54,7 +54,7 @@ import java.util.function.Consumer;
  *
  * <h2>Spring Boot</h2>
  *
- * <p>The full {@code onde-sdk-java-pro-spring-boot-starter} Maven module is deferred to a
+ * <p>The full {@code carvetrace-sdk-java-pro-spring-boot-starter} Maven module is deferred to a
  * post-v0.1.0 follow-up (D47.4 deviation — keeps the v0.1.0 surface free of Spring transitive
  * deps). Spring Boot apps wire this registrar themselves via a {@code @Configuration} class:
  *

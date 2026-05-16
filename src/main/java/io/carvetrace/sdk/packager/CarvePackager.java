@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -42,7 +42,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Cryptographic core of Onde Witness. Receives {@link RawEvent}s from an {@link EventSource},
+ * Cryptographic core of Carvetrace Witness. Receives {@link RawEvent}s from an {@link EventSource},
  * batches them into rotation windows, and on each rotation builds a complete {@link
  * CtpWitnessProof} that it signs with the configured {@link WitnessIdentity} and writes via the
  * configured {@link CarvePackagerWriter}.
@@ -74,7 +74,7 @@ import org.slf4j.LoggerFactory;
  *
  * <p>Witness does NOT perform full content verification: that would require fetching customer
  * storage, which is out of scope for the witness wedge. Operators who want continuous content
- * verification run {@code onde-verify verify-content} on a schedule against the same source stream
+ * verification run {@code carvetrace-verify verify-content} on a schedule against the same source stream
  * Witness consumes (PM.01 §6).
  */
 public final class CarvePackager implements AutoCloseable {
@@ -233,7 +233,7 @@ public final class CarvePackager implements AutoCloseable {
         // Mode (NativeProofGenerator) only; bringing it to the witness-side requires per-segment
         // tree maintenance over the streaming event source (Kafka, S3, etc.) and is post-MVP,
         // customer-driven. Anchors here are chain hashes, NOT segment roots — verifier handles
-        // both encodings. See onde/docs/SPEC_DECISIONS.md D43.9.
+        // both encodings. See carvetrace/docs/SPEC_DECISIONS.md D43.9.
         ChainProof chainProof =
                 ChainProof.newBuilder()
                         .addAnchors(ByteString.copyFrom(fromHash))
@@ -249,7 +249,7 @@ public final class CarvePackager implements AutoCloseable {
                         .setOrdering(VerificationStatus.VERIFIED)
                         .setAuthenticity(VerificationStatus.VERIFIED)
                         .setCompleteness(VerificationStatus.VERIFIED)
-                        .setSummary("External Mode: Onde Witness self-attested clean proof")
+                        .setSummary("External Mode: Carvetrace Witness self-attested clean proof")
                         .build();
         CtpWitnessProof unsigned =
                 CtpWitnessProof.newBuilder()

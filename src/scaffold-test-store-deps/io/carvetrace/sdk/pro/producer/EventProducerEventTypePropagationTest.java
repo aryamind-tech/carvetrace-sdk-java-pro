@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -14,12 +14,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.carvetrace.protocol.event.CarveEvent;
 import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.onde.store.crypto.KeyManager;
-import io.onde.store.internal.index.IndexManager;
-import io.onde.store.internal.index.RocksDbIndex;
-import io.onde.store.producer.ProducerContext;
-import io.onde.store.query.QueryBuilder;
-import io.onde.store.query.QueryResult;
+import io.carvetrace.store.crypto.KeyManager;
+import io.carvetrace.store.internal.index.IndexManager;
+import io.carvetrace.store.internal.index.RocksDbIndex;
+import io.carvetrace.store.producer.ProducerContext;
+import io.carvetrace.store.query.QueryBuilder;
+import io.carvetrace.store.query.QueryResult;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.security.KeyPair;

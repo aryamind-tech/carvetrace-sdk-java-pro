@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -13,11 +13,11 @@ package io.carvetrace.sdk.packager;
 import java.util.function.Consumer;
 
 /**
- * Source of raw events for Onde Witness. Implementations adapt external INPUT systems (Kafka,
+ * Source of raw events for Carvetrace Witness. Implementations adapt external INPUT systems (Kafka,
  * Postgres CDC, webhooks, files) to a stream of {@link RawEvent} instances that the proof pipeline
  * can sign and chain.
  *
- * <p>Concrete implementations live in {@code onde-adapters}. Each implementation registers a {@link
+ * <p>Concrete implementations live in {@code carvetrace-adapters}. Each implementation registers a {@link
  * EventSourceFactory} via Java's {@link java.util.ServiceLoader} mechanism under {@code
  * META-INF/services/io.carvetrace.sdk.packager.EventSourceFactory}.
  *

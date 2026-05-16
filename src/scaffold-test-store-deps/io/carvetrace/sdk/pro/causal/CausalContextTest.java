@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -15,8 +15,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.carvetrace.protocol.event.EventHash;
 import io.carvetrace.protocol.event.CarveEvent;
 import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.onde.store.crypto.KeyManager;
-import io.onde.store.producer.ProducerContext;
+import io.carvetrace.store.crypto.KeyManager;
+import io.carvetrace.store.producer.ProducerContext;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.security.KeyPair;
@@ -41,7 +41,7 @@ import org.junit.jupiter.api.io.TempDir;
  * </ol>
  *
  * No gRPC. No replication. The producer here is a single-node {@link ProducerContext} so the test
- * exercises the SDK + onde-core seam only.
+ * exercises the SDK + carvetrace-core seam only.
  */
 class CausalContextTest {
 

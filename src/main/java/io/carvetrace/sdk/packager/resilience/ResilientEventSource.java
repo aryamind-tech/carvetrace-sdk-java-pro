@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -59,8 +59,8 @@ import org.slf4j.LoggerFactory;
 public final class ResilientEventSource implements EventSource, OffsetCommittable {
 
     private static final Logger LOG = LoggerFactory.getLogger(ResilientEventSource.class);
-    private static final String COUNTER_RETRY = "onde_witness_kafka_poll_retries_total";
-    private static final String COUNTER_FAILURE = "onde_witness_kafka_poll_failures_total";
+    private static final String COUNTER_RETRY = "carvetrace_witness_kafka_poll_retries_total";
+    private static final String COUNTER_FAILURE = "carvetrace_witness_kafka_poll_failures_total";
 
     private final Supplier<EventSource> sourceFactory;
     private final RetryPolicy policy;

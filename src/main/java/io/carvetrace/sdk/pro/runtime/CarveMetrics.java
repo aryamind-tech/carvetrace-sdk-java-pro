@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -105,9 +105,9 @@ public final class CarveMetrics {
     // sinkId so multiple decorated sinks (e.g. "primary-store-grpc",
     // "audit-webhook") aggregate independently. The Spring Boot starter's
     // Micrometer wrapper re-exposes these as
-    //   onde_sdk_grpc_retries_total{sink_id=…,outcome=success|failed}
-    //   onde_sdk_grpc_circuit_breaker_state{sink_id=…,state=closed|open|half_open}
-    //   onde_sdk_grpc_timeouts_total{sink_id=…}
+    //   carvetrace_sdk_grpc_retries_total{sink_id=…,outcome=success|failed}
+    //   carvetrace_sdk_grpc_circuit_breaker_state{sink_id=…,state=closed|open|half_open}
+    //   carvetrace_sdk_grpc_timeouts_total{sink_id=…}
     // matching the metric-name surface specified in prompt 09.05.
     // ---------------------------------------------------------------------
 

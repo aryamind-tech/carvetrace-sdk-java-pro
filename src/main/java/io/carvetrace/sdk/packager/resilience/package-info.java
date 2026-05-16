@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -22,9 +22,9 @@
  *
  * <p>Metrics flow through the {@link io.carvetrace.sdk.packager.resilience.WitnessMetrics} SPI; the
  * default implementation is Micrometer-backed and ships with the witness server. Counter names
- * match the prompt 09.05 §6 spec table: {@code onde_witness_kafka_poll_retries_total}, {@code
- * onde_witness_s3_write_retries_total}, {@code onde_witness_s3_write_failures_total}, {@code
- * onde_witness_s3_write_timeouts_total}.
+ * match the prompt 09.05 §6 spec table: {@code carvetrace_witness_kafka_poll_retries_total}, {@code
+ * carvetrace_witness_s3_write_retries_total}, {@code carvetrace_witness_s3_write_failures_total}, {@code
+ * carvetrace_witness_s3_write_timeouts_total}.
  *
  * <p>Circuit breaker is intentionally <em>not</em> wired here. The Kafka client carries its own
  * retry/backoff for transient broker errors; layering a circuit breaker on top would mask the

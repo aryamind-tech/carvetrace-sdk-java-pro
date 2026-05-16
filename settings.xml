@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Maven settings used by CI and local devs to resolve / publish onde snapshot
+  Maven settings used by CI and local devs to resolve / publish carvetrace snapshot
   artifacts via GitHub Packages.
 
   Each <server> id MUST match an <id> referenced by either the consumer pom's
@@ -15,7 +15,7 @@
   CI uses two distinct credentials so that:
     - own-repo deploy uses the auto-provisioned secrets.GITHUB_TOKEN
       (write access to this repo's packages)
-    - cross-repo resolution uses ONDE_PACKAGES_PAT (read access to all
+    - cross-repo resolution uses CARVETRACE_PACKAGES_PAT (read access to all
       aryamind-tech/* packages)
   The workflow binds GITHUB_TOKEN_WRITE / GITHUB_TOKEN_READ env vars.
 -->
@@ -30,22 +30,22 @@
       <password>${env.GITHUB_TOKEN_WRITE}</password>
     </server>
     <server>
-      <id>github-onde-protocol</id>
+      <id>github-carvetrace-protocol</id>
       <username>${env.GITHUB_ACTOR}</username>
       <password>${env.GITHUB_TOKEN_READ}</password>
     </server>
     <server>
-      <id>github-onde-verify</id>
+      <id>github-carvetrace-verify</id>
       <username>${env.GITHUB_ACTOR}</username>
       <password>${env.GITHUB_TOKEN_READ}</password>
     </server>
     <server>
-      <id>github-onde-sdk-java</id>
+      <id>github-carvetrace-sdk-java</id>
       <username>${env.GITHUB_ACTOR}</username>
       <password>${env.GITHUB_TOKEN_READ}</password>
     </server>
     <server>
-      <id>github-onde-store</id>
+      <id>github-carvetrace-store</id>
       <username>${env.GITHUB_ACTOR}</username>
       <password>${env.GITHUB_TOKEN_READ}</password>
     </server>

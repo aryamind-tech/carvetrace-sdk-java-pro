@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -15,9 +15,9 @@
  * <h2>Honest scope (D54.7)</h2>
  *
  * <p>The SDK does <strong>not</strong> ship a gRPC client in v0.1.0. There is no {@code
- * OndeClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code onde-sdk-java} or
- * {@code onde-sdk-java-pro}. Integration with {@code onde-store} is in-process via {@link
- * io.onde.store.producer.ProducerContext}; chain heads persist through the embedded RocksDB {@link
+ * CarvetraceClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code carvetrace-sdk-java} or
+ * {@code carvetrace-sdk-java-pro}. Integration with {@code carvetrace-store} is in-process via {@link
+ * io.carvetrace.store.producer.ProducerContext}; chain heads persist through the embedded RocksDB {@link
  * io.carvetrace.sdk.pro.persistence.internal.EmbeddedChainHeadStore}. F-13 (Resilience4j integration) is
  * therefore <strong>fully resolved</strong>: the witness side received Resilience4j hardening in
  * 09.05; the SDK side has no transient-failure surface in v0.1.0 because the SDK does not perform

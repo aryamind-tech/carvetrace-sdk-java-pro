@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -18,8 +18,8 @@ import io.carvetrace.protocol.lifecycle.AggregationPartialCodec;
 import io.carvetrace.protocol.lifecycle.LifecycleSchemaHashes;
 import io.carvetrace.protocol.lifecycle.proto.AggregationPartial;
 import io.carvetrace.sdk.pro.producer.EventProducer;
-import io.onde.store.crypto.KeyManager;
-import io.onde.store.producer.ProducerContext;
+import io.carvetrace.store.crypto.KeyManager;
+import io.carvetrace.store.producer.ProducerContext;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;

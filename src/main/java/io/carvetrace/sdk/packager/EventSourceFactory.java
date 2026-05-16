@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -13,7 +13,7 @@ package io.carvetrace.sdk.packager;
 import java.util.Map;
 
 /**
- * SPI for adapter discovery. Each adapter module in {@code onde-adapters} registers a factory via
+ * SPI for adapter discovery. Each adapter module in {@code carvetrace-adapters} registers a factory via
  * {@code META-INF/services/io.carvetrace.sdk.packager.EventSourceFactory}.
  *
  * <p>Multi-flavor distribution: each Docker image contains exactly one factory because exactly one

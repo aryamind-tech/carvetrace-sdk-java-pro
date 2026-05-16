@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -28,7 +28,7 @@ import java.util.Objects;
  *     timestamp()}). The {@link CarvePackager} converts this to an HLC at ingest time.
  * @param key optional source-side key bytes (e.g. Kafka record key). May be empty.
  * @param payload event body bytes. Never null.
- * @param headers source-side header map, usable by the pipeline to extract Onde causal context.
+ * @param headers source-side header map, usable by the pipeline to extract Carvetrace causal context.
  *     Empty map if absent. Defensive copy enforced by the canonical constructor.
  */
 public record RawEvent(
