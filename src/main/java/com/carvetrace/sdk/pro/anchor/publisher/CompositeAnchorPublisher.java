@@ -54,6 +54,11 @@ public final class CompositeAnchorPublisher implements AnchorPublisher, AutoClos
     private final Map<String, Counter> failureCounters = new HashMap<>();
     private final Map<String, Counter> timeoutCounters = new HashMap<>();
     private final Map<String, Timer> durationTimers = new HashMap<>();
+    // v0.2.10 — per-target last-success / last-failure wall-clock timestamps for the REST surface.
+    private final Map<String, java.util.concurrent.atomic.AtomicReference<java.time.Instant>>
+            lastSuccessAt = new HashMap<>();
+    private final Map<String, java.util.concurrent.atomic.AtomicReference<java.time.Instant>>
+            lastFailureAt = new HashMap<>();
 
     public CompositeAnchorPublisher(
             String publisherId,
@@ -101,6 +106,8 @@ public final class CompositeAnchorPublisher implements AnchorPublisher, AutoClos
                     Timer.builder("carvetrace_anchor_publisher_publish_duration_seconds")
                             .tag("publisher_id", id)
                             .register(this.meterRegistry));
+            this.lastSuccessAt.put(id, new java.util.concurrent.atomic.AtomicReference<>());
+            this.lastFailureAt.put(id, new java.util.concurrent.atomic.AtomicReference<>());
         }
     }
 
@@ -159,6 +166,36 @@ public final class CompositeAnchorPublisher implements AnchorPublisher, AutoClos
         return targets;
     }
 
+    /**
+     * v0.2.10 — per-target observability snapshot. Each entry carries the target's id and the
+     * cumulative success / failure / timeout counts pulled from the underlying Micrometer
+     * counters plus the last wall-clock success / failure instants.
+     */
+    public List<PublisherStatus> statuses() {
+        List<PublisherStatus> out = new ArrayList<>(targets.size());
+        for (AnchorPublisher t : targets) {
+            String id = t.publisherId();
+            out.add(
+                    new PublisherStatus(
+                            id,
+                            (long) successCounters.get(id).count(),
+                            (long) failureCounters.get(id).count(),
+                            (long) timeoutCounters.get(id).count(),
+                            lastSuccessAt.get(id).get(),
+                            lastFailureAt.get(id).get()));
+        }
+        return out;
+    }
+
+    /** Per-target observability snapshot used by the REST surface (v0.2.10). */
+    public record PublisherStatus(
+            String publisherId,
+            long successTotal,
+            long failureTotal,
+            long timeoutTotal,
+            java.time.Instant lastSuccessAt,
+            java.time.Instant lastFailureAt) {}
+
     @Override
     public void close() {
         if (executorOwned && executor != null) {
@@ -179,10 +216,12 @@ public final class CompositeAnchorPublisher implements AnchorPublisher, AutoClos
             target.publish(record);
             successCounters.get(id).increment();
             sample.stop(durationTimers.get(id));
+            lastSuccessAt.get(id).set(java.time.Instant.now());
             return new TargetOutcome(id, true);
         } catch (Exception e) {
             failureCounters.get(id).increment();
             sample.stop(durationTimers.get(id));
+            lastFailureAt.get(id).set(java.time.Instant.now());
             LOG.log(
                     Level.WARNING,
                     "anchor publisher " + id + " failed: " + unwrap(e).getMessage());
