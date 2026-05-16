@@ -92,14 +92,21 @@
       (server-id = `github-packages`, GITHUB_TOKEN). LAUNCH.01 Phase 2.
     -->
     <repositories>
-        <!--
-
-          store-server lives in the aryamind-tech/carvetrace-store repo. Pro
-
-          depends on it (see <dependency><artifactId>store-server</artifactId>
-          below); so the consuming workflow must be able to resolve from
-          the carvetrace-store GitHub Packages endpoint too.
-        -->
+        <repository>
+            <id>github-carvetrace-protocol</id>
+            <url>https://maven.pkg.github.com/aryamind-tech/carvetrace-protocol</url>
+            <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+        <repository>
+            <id>github-carvetrace-sdk-java-core</id>
+            <url>https://maven.pkg.github.com/aryamind-tech/carvetrace-sdk-java-core</url>
+            <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+        <repository>
+            <id>github-carvetrace-verify</id>
+            <url>https://maven.pkg.github.com/aryamind-tech/carvetrace-verify</url>
+            <snapshots><enabled>true</enabled></snapshots>
+        </repository>
     </repositories>
 
     <dependencies>
