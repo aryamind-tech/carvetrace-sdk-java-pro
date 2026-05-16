@@ -140,7 +140,7 @@
           are both proprietary, so this dependency is internally
           consistent — unlike the prior arrangement where the Apache
 
-          2.0 carvetrace-sdk-java pulled the BUSL store-server.
+          2.0 carvetrace-sdk-java-core pulled the BUSL store-server.
         -->
 
         <dependency>

@@ -7,7 +7,7 @@ name: snapshot-publish
 # Auth (two-token pattern):
 #   - GITHUB_TOKEN_WRITE = secrets.GITHUB_TOKEN (own-repo deploy)
 #   - GITHUB_TOKEN_READ  = secrets.CARVETRACE_PACKAGES_PAT (read sibling repos:
-#                          carvetrace-protocol / carvetrace-verify / carvetrace-sdk-java)
+#                          carvetrace-protocol / carvetrace-verify / carvetrace-sdk-java-core)
 
 on:
   push:

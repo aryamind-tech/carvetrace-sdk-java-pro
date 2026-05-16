@@ -26,7 +26,7 @@ import java.time.Duration;
  * <h2>Honest scope note (D54.7)</h2>
  *
  * <p>The SDK does <strong>not</strong> ship a gRPC client in v0.1.0 — there is no {@code
- * CarvetraceClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code carvetrace-sdk-java} or
+ * CarvetraceClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code carvetrace-sdk-java-core} or
  * {@code carvetrace-sdk-java-pro}. The SDK integrates with {@code carvetrace-store} in-process via {@link
  * io.carvetrace.store.producer.ProducerContext} and persists chain heads through the embedded RocksDB
  * {@link io.carvetrace.sdk.pro.persistence.internal.EmbeddedChainHeadStore}. This config kit is therefore

@@ -15,7 +15,7 @@
  * <h2>Honest scope (D54.7)</h2>
  *
  * <p>The SDK does <strong>not</strong> ship a gRPC client in v0.1.0. There is no {@code
- * CarvetraceClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code carvetrace-sdk-java} or
+ * CarvetraceClient}, no {@code ManagedChannel}, and no protobuf stub in either {@code carvetrace-sdk-java-core} or
  * {@code carvetrace-sdk-java-pro}. Integration with {@code carvetrace-store} is in-process via {@link
  * io.carvetrace.store.producer.ProducerContext}; chain heads persist through the embedded RocksDB {@link
  * io.carvetrace.sdk.pro.persistence.internal.EmbeddedChainHeadStore}. F-13 (Resilience4j integration) is
