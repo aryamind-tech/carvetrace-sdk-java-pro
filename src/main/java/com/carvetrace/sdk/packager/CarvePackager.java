@@ -98,6 +98,14 @@ public final class CarvePackager implements AutoCloseable {
     private long currentBufferEndHlc = -1L;
     private long currentBufferStartTimeMs = -1L;
     private long currentBufferSizeBytes = 0L;
+    // v0.2.12 — TsaAnchorSummary buffer drained into ChainProof.tsa_anchors at the next rotate.
+    // Producer applications call recordTsaAnchor(...) when they explicitly emit an anchor event
+    // via TsaAnchorChainEmitter so the packager knows which seqs are anchors without payload-
+    // sniffing. F4 prep — the closure of the cross-impl 18-fixture regen depends on this surface
+    // existing (the fixtures need .ctp files that DO carry summaries to exercise the verifier
+    // side).
+    private final List<com.carvetrace.verify.spec.TsaAnchorSummary> pendingAnchorSummaries =
+            new ArrayList<>();
 
     public CarvePackager(
             WitnessIdentity identity,
@@ -147,6 +155,32 @@ public final class CarvePackager implements AutoCloseable {
         if (!currentLeaves.isEmpty()) {
             rotate();
         }
+    }
+
+    /**
+     * v0.2.12 — record a {@link com.carvetrace.verify.spec.TsaAnchorSummary} for inclusion in
+     * the next rotation's {@code ChainProof.tsa_anchors} field. Producer applications call this
+     * immediately after writing an in-chain anchor event (typically via {@code
+     * TsaAnchorChainEmitter.emit()}) so the packager can surface the anchor in the exported
+     * {@code .ctp} without payload-sniffing.
+     *
+     * <p>The buffer is drained — and cleared — by the next rotate. If a rotate happens before
+     * any anchors are recorded, the emitted {@code ChainProof.tsa_anchors} list is empty (which
+     * is valid per the proto schema).
+     */
+    public synchronized void recordTsaAnchor(
+            com.carvetrace.verify.spec.TsaAnchorSummary summary) {
+        Objects.requireNonNull(summary, "summary");
+        pendingAnchorSummaries.add(summary);
+    }
+
+    /**
+     * v0.2.12 — accessor for the currently-buffered anchor summaries (cleared on the next
+     * rotate). Test-visible.
+     */
+    synchronized java.util.List<com.carvetrace.verify.spec.TsaAnchorSummary>
+            pendingTsaAnchorSummaries() {
+        return java.util.List.copyOf(pendingAnchorSummaries);
     }
 
     @Override
@@ -234,14 +268,22 @@ public final class CarvePackager implements AutoCloseable {
         // tree maintenance over the streaming event source (Kafka, S3, etc.) and is post-MVP,
         // customer-driven. Anchors here are chain hashes, NOT segment roots — verifier handles
         // both encodings. See carvetrace/docs/SPEC_DECISIONS.md D43.9.
-        ChainProof chainProof =
+        // v0.2.12 — drain any TsaAnchorSummary entries the producer recorded since the last
+        // rotate so the .ctp surfaces them at the index level. The summaries cover the events
+        // INSIDE this rotation window ; the producer is expected to recordTsaAnchor(...) for
+        // each anchor it emits via TsaAnchorChainEmitter between rotates.
+        ChainProof.Builder chainProofBuilder =
                 ChainProof.newBuilder()
                         .addAnchors(ByteString.copyFrom(fromHash))
                         .addAnchors(ByteString.copyFrom(toHash))
                         .addMerklePaths(ByteString.EMPTY)
                         .setAlgorithm(CHAIN_ALGORITHM)
-                        .setFullAudit(Arrays.equals(fromHash, new byte[HASH_LENGTH]))
-                        .build();
+                        .setFullAudit(Arrays.equals(fromHash, new byte[HASH_LENGTH]));
+        for (com.carvetrace.verify.spec.TsaAnchorSummary summary : pendingAnchorSummaries) {
+            chainProofBuilder.addTsaAnchors(summary);
+        }
+        pendingAnchorSummaries.clear();
+        ChainProof chainProof = chainProofBuilder.build();
         ProducerIdentity producer = buildProducerIdentity();
         VerificationResult verification =
                 VerificationResult.newBuilder()
