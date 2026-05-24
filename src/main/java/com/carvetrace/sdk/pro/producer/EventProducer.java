@@ -12,16 +12,23 @@ package com.carvetrace.sdk.pro.producer;
 
 import com.carvetrace.protocol.event.EventHash;
 import com.carvetrace.protocol.event.CarveEvent;
+import com.carvetrace.protocol.pii.PiiFieldRegistry;
 import com.carvetrace.protocol.producer.WriteResult;
+import com.carvetrace.sdk.pii.PiiPosture;
+import com.carvetrace.sdk.pii.PiiUnacknowledgedException;
+import com.carvetrace.sdk.pii.Pseudonymizer;
+import com.carvetrace.sdk.pii.runtime.ProtoPiiWalker;
 import com.carvetrace.sdk.pro.causal.CausalContext;
 import com.carvetrace.sdk.pro.lifecycle.LifecycleApi;
 import com.carvetrace.sdk.pro.lifecycle.LifecycleApiImpl;
 import com.carvetrace.sdk.chain.ProducerContext;
+import com.google.protobuf.Message;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * User-facing fluent producer (prompt 03.01). Wraps {@link ProducerContext} so applications never
@@ -62,10 +69,18 @@ public final class EventProducer {
 
     private final ProducerContext context;
     private final ProducerContext lifecycleContext;
+    private final PiiPosture piiPosture;
+    private final PiiFieldRegistry piiRegistry;
 
-    private EventProducer(ProducerContext context, ProducerContext lifecycleContext) {
+    private EventProducer(
+            ProducerContext context,
+            ProducerContext lifecycleContext,
+            PiiPosture piiPosture,
+            PiiFieldRegistry piiRegistry) {
         this.context = context;
         this.lifecycleContext = lifecycleContext;
+        this.piiPosture = piiPosture;
+        this.piiRegistry = piiRegistry;
     }
 
     /**
@@ -76,7 +91,7 @@ public final class EventProducer {
      */
     public static EventProducer wrap(ProducerContext context) {
         Objects.requireNonNull(context, "context");
-        return new EventProducer(context, null);
+        return new EventProducer(context, null, null, PiiFieldRegistry.loadDefault());
     }
 
     /**
@@ -99,7 +114,56 @@ public final class EventProducer {
                             + lifecycleContext.producerId()
                             + "'");
         }
-        return new EventProducer(context, lifecycleContext);
+        return new EventProducer(context, lifecycleContext, null, PiiFieldRegistry.loadDefault());
+    }
+
+    /**
+     * Returns a producer copy that auto-applies the given {@link Pseudonymizer} to PII-marked
+     * fields of any typed payload (see {@code .write().payload(Message)}) whose proto descriptor
+     * is listed in {@link PiiFieldRegistry}. The original PII never reaches the chain — only the
+     * pseudonyms do. Mutually exclusive with {@link #acknowledgePiiSelfManaged()}.
+     */
+    public EventProducer pseudonymizer(Pseudonymizer pseudonymizer) {
+        Objects.requireNonNull(pseudonymizer, "pseudonymizer");
+        return new EventProducer(
+                context, lifecycleContext, new PiiPosture.Pseudonymizing(pseudonymizer), piiRegistry);
+    }
+
+    /**
+     * Returns a producer copy that declares the application pseudonymizes upstream of the SDK ;
+     * typed PII-bearing payloads are written verbatim. Mutually exclusive with {@link
+     * #pseudonymizer(Pseudonymizer)}. Use when caller-side opacity is already guaranteed (e.g. the
+     * caller hashed the natural identifier before constructing the proto).
+     */
+    public EventProducer acknowledgePiiSelfManaged() {
+        return new EventProducer(context, lifecycleContext, PiiPosture.SelfManaged.INSTANCE, piiRegistry);
+    }
+
+    /**
+     * Apply the producer's PII posture to {@code protoPayload} and return the resulting
+     * serialised bytes WITHOUT writing anything to the chain. Useful for outbox / write-later
+     * patterns where the chain commit happens asynchronously but the PII posture check must
+     * fire synchronously so clear-text PII cannot leak into an intermediate outbox row.
+     *
+     * <p>Behaviour mirrors {@link WriteRequestBuilder#payload(Message)} : throws
+     * {@link PiiUnacknowledgedException} on missing posture, pseudonymizes when a
+     * {@link Pseudonymizer} is wired, passes through verbatim under {@link PiiPosture.SelfManaged}.
+     */
+    public byte[] prepareProtoBytes(Message protoPayload) {
+        Objects.requireNonNull(protoPayload, "protoPayload");
+        String fullName = protoPayload.getDescriptorForType().getFullName();
+        Set<String> piiFields = piiRegistry.piiFieldsOf(fullName);
+        Message effective = protoPayload;
+        if (!piiFields.isEmpty()) {
+            if (piiPosture == null) {
+                throw new PiiUnacknowledgedException(fullName, piiFields);
+            }
+            if (piiPosture instanceof PiiPosture.Pseudonymizing wp) {
+                effective = ProtoPiiWalker.apply(protoPayload, wp.pseudonymizer(), piiFields);
+            }
+            // SelfManaged : pass through verbatim.
+        }
+        return effective.toByteArray();
     }
 
     /** The wrapped {@link ProducerContext} — exposed for callers that need lower-level access. */
@@ -194,9 +258,49 @@ public final class EventProducer {
         /**
          * The event payload — required for inline events. Mutually exclusive with {@link
          * #contentRef}.
+         *
+         * <p>This overload takes pre-serialised bytes. The SDK cannot inspect the type of the
+         * payload from raw bytes and therefore does NOT apply the {@link PiiPosture} guardrail
+         * here. Prefer {@link #payload(Message)} for proto payloads so the registry check fires.
          */
         public WriteRequestBuilder payload(byte[] payload) {
             this.payload = Objects.requireNonNull(payload, "payload");
+            return this;
+        }
+
+        /**
+         * Typed proto payload — applies the producer's {@link PiiPosture} guardrail before
+         * serialization :
+         *
+         * <ul>
+         *   <li>If the proto descriptor full-name appears in {@link PiiFieldRegistry} AND no
+         *       posture is set, throws {@link PiiUnacknowledgedException}.
+         *   <li>If posture is {@link PiiPosture.Pseudonymizing}, the SDK walks the registered
+         *       fields and replaces each with the pseudonym before {@code toByteArray()}.
+         *   <li>If posture is {@link PiiPosture.SelfManaged}, the message is serialised verbatim
+         *       (the application takes responsibility for upstream pseudonymization).
+         *   <li>If the message has no registered PII fields, the message is serialised verbatim
+         *       regardless of posture (no-op fast path).
+         * </ul>
+         *
+         * <p>B-fail-loud guardrail rationale : the chain is immutable. Clear-text PII written
+         * here cannot be deleted. The SDK refuses to be the silent path.
+         */
+        public WriteRequestBuilder payload(Message protoPayload) {
+            Objects.requireNonNull(protoPayload, "protoPayload");
+            String fullName = protoPayload.getDescriptorForType().getFullName();
+            Set<String> piiFields = producer.piiRegistry.piiFieldsOf(fullName);
+            Message effective = protoPayload;
+            if (!piiFields.isEmpty()) {
+                if (producer.piiPosture == null) {
+                    throw new PiiUnacknowledgedException(fullName, piiFields);
+                }
+                if (producer.piiPosture instanceof PiiPosture.Pseudonymizing wp) {
+                    effective = ProtoPiiWalker.apply(protoPayload, wp.pseudonymizer(), piiFields);
+                }
+                // SelfManaged : pass through verbatim. The caller has accepted responsibility.
+            }
+            this.payload = effective.toByteArray();
             return this;
         }
 
